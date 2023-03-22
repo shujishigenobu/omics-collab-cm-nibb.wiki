@@ -11,6 +11,10 @@ Genome-based RNA-Seq pipeline
 このパイプラインは基礎生物学研究所 ゲノムインフォマティクストレーニングコース（GITC）の演習問題 case2 をベースに、作成した。
 
 
+## クラウド環境構築 AWS webコンソール編
+
+
+
 ## Data
 
 Input reads
