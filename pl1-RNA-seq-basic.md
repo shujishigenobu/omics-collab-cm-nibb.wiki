@@ -25,6 +25,8 @@ Setting
 
 ## 環境構築 ソフトウェアインストール
 
+このセクション、2023-3-22　重信初稿
+
 ssh でEC2にログイン
 
 apt で必要最低限のソフトウェアをインストール
@@ -74,6 +76,8 @@ conda install stringtie=2.2.1
 conda install samtools=1.16.1
 conda install bioconductor-edger=3.40.0
 ```
+
+ここから下の記述は、オンプレ用のチュートリアルのコピペ。順次改訂する。(重信 230322)
 
 ## Data
 
