@@ -13,7 +13,67 @@ Genome-based RNA-Seq pipeline
 
 ## クラウド環境構築 AWS webコンソール編
 
+Notes: 重信がウェブコンソールでEC2を作成した時の画面のキャプチャがこちら。
 
+* [PDF](https://github.com/shujishigenobu/omics-collab-cm-nibb/blob/main/wiki_data/files/230319a-LaunchEC2_shige_Console_capture.pdf)
+
+Setting
+
+* OS: Ubuntu 22.04LTS
+* instance type: t3a.xlarge
+* EBS: 30GB type=gp3 （もう少し少なめでも大丈夫かも）
+
+## 環境構築 ソフトウェアインストール
+
+ssh でEC2にログイン
+
+apt で必要最低限のソフトウェアをインストール
+
+```
+sudo apt-get update
+sudo apt-get upgrade
+
+sudo apt install emacs-nox  # もしくは何らかのテキストエディタ
+sudo apt install unzip
+```
+
+今回のバイオインフォマティクス環境は基本的にbiocondaで整える。
+
+miniconda のinstall
+
+公式HPの指示通り。
+
+```
+wget https://repo.anaconda.com/miniconda/Miniconda3-py310_23.1.0-1-Linux-x86_64.sh
+bash Miniconda3-py310_23.1.0-1-Linux-x86_64.sh -b -p $HOME/miniconda
+source ~/miniconda/bin/activate
+conda init
+```
+一度logout then login again.
+
+condanの設定
+```
+conda config --add channels defaults
+conda config --add channels bioconda
+conda config --add channels conda-forge
+conda config --set channel_priority strict
+```
+
+このチュートリアル用に、conda environmentを作成
+
+```
+conda create -n tutorial-rnaseq
+conda activate tutorial-rnaseq
+```
+
+condaによるソフトウェアのインストール
+
+```
+conda install hisat2=2.2.1
+conda install stringtie=2.2.1
+conda install samtools=1.16.1
+conda install bioconductor-edger=3.40.0
+```
 
 ## Data
 
