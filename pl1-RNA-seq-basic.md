@@ -2,7 +2,7 @@
 
 Genome-based RNA-Seq pipeline
 
-アラビドプシス(Arabidopsis thaliana)のRNA-seqを行った。ライブラリは2D sample (2days dark conditionで生育させた黄色芽生え)と2D2L sample (その後さらに2days light conditionで生育させた緑化芽生え）でそれぞれsampling duplicateを３つ用意した。シーケンスはpaired-end（インサートの両端を読む）で76bpシークエンスしたものを事前にpre-processing (cutadapt処理済)している。
+この演習ではシロイヌナズナ(Arabidopsis thaliana)のRNA-seq解析のパイプラインを学ぶ。シロイヌナズナはアブラナ科の植物でモデル植物として広く研究されている、今回の実験では、明暗異なる条件で生育した植物の遺伝子発現を比較するためにRNA-seq解析を行った。条件は、2D sample (2days dark；2日間暗環境で生育させた黄色芽生え)と2D2L sample (2day dark + 2day light; 2日間暗環境で生育させた後に、2日間明環境で生育させた緑化芽生え）の２つ。でそれぞれ繰り替えし実験を3回行った(biological replicates)。それぞれの実験区の植物からRNAを抽出し、Illumina用のRNA-seqライブラリを作成した。完成したライブラリはIllumina社のMiSeqでpaired-end（インサートの両端を読む）の条件で76bpずつシークエンスした。今回の演習で提供するシーケンスデータは、シーケンサーから得られた生リードをすでに前処理 (cutadaptを利用して無駄なアダプター配列や質の低い配列を除去)してある。
 
 これらのdataを用いて、HISAT2 -> StringTie -> edgeR のパイプラインで新規トランスクリプトの発見も含めて、DEG (differential expressed genes)を明らかにせよ。
 
