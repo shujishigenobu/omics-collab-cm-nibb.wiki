@@ -112,7 +112,6 @@ Software
 * stringtie (installed)
 * samtools (installed)
 * edgeR (installed)
-* multiqc (installed)
 
 ## Setup
 ### Setup environment
@@ -120,8 +119,8 @@ Software
 case2 ディレクトリをつくり、以下の解析はその下で作業しよう。
 
 ```
-$ mkdir case2
-$ cd case2
+$ mkdir project-1
+$ cd project-1
 ```
 
 ### Sequence reads
@@ -172,18 +171,6 @@ hisat2実行時にmappning stats情報がreportされる。これは記録して
 ```
 $ hisat2 -p 4 --dta --new-summary --summary-file ../2D_rep1.summary -x genome -1 ../2D_rep1_R1.fastq -2 ../2D_rep1_R2.fastq -S 2D_rep1.sam
 ```
-
-### Hisat2 stats summarize (参考）
-multiqcを利用すると以下が可能である。
-
-```
-$multiqc -d .
-```
-で、カレントディレクトリーにあるstats情報を認識し、集計したhtmlファイル等が得られる。
-https://multiqc.info/docs/#hisat2
-
-![](https://github.com/nibb-gitc/gitc2022mar-rnaseq/blob/main/WSB000001.JPG)
-
 
 ## Convert SAM to BAM
 
