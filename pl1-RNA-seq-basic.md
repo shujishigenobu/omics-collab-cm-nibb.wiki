@@ -6,8 +6,6 @@
 
 このパイプラインは[基礎生物学研究所 ゲノムインフォマティクストレーニングコース（GITC）](https://github.com/nibb-gitc/gitc2023mar-rnaseq/wiki)の演習問題 case2 をベースに、作成した。
 
-test
-
 
 ## クラウド環境構築 AWS webコンソール編
 
