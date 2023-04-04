@@ -87,9 +87,11 @@ conda install bioconductor-edger=3.40.0
 
 ## Data
 
+データファイルをXから取得する [FIXME]
+
 Input reads
 
-(ファイルは、~/gitc/data/KY/genome_base/　にある)
+ファイルは、~/data? [FIXME]　にある。paired-end シーケンスしているので（断片の両方から読んでいる）、６サンプルそれぞれ、２つずつファイルがある(Read1, Read2もしくはforward, reverseと呼ばれる）。
 
 * condition Dark, rep#1: 2D_rep1_R1.fastq, 2D_rep1_R2.fastq [R1: Read1 (Fwd); R2: Read2 (Rev) 以下同様]
 * condition Dark, rep#2: 2D_rep2_R1.fastq, 2D_rep2_R2.fastq
