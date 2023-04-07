@@ -114,9 +114,9 @@ Software
 上記環境構築のステップでインストール済み。
 
 ## Preparation
-### Preparation environment
+### Prepare working directory
 
-case2 ディレクトリをつくり、以下の解析はその下で作業しよう。
+作業ディレクトリを作成し、以下の解析はその下で作業しよう。
 
 ```
 $ mkdir project-1
@@ -125,16 +125,14 @@ $ cd project-1
 
 ### Sequence reads
 
-''less'' などのコマンドで、 2D_rep1_R1.fastq の内容を確認する。
+解析対象のシーケンスリードの基本情報（リードの本数や長さなど）を取得する。seqkitの stats サブコマンドが便利。
 
-qualityを確認するなら以下も有効な情報が得られる。
-seqkit stats -a *.fastq
-
-注）Pre-processing済みであることが分かる。
-
+```
+seqkit stats ../data/reads/*.fastq,gz
+```
 
 
-## Mapping with hisat2
+## ゲノムへのマッピングをhisat2で行う
 
 ### Build hisat2 index from reference genome
 
