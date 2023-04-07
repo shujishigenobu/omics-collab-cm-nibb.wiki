@@ -71,6 +71,7 @@ conda install hisat2=2.2.1
 conda install stringtie=2.2.1
 conda install samtools=1.16.1
 conda install bioconductor-edger=3.40.0
+conda install seqkit=2.4.0
 ```
 
 ここから下の記述は、オンプレ用のチュートリアルのコピペ。順次改訂する。(重信 230322)
