@@ -89,30 +89,31 @@ conda install bioconductor-edger=3.40.0
 
 Input reads
 
-ファイルは、~/data? [FIXME]　にある。paired-end シーケンスしているので（断片の両方から読んでいる）、６サンプルそれぞれ、２つずつファイルがある(Read1, Read2もしくはforward, reverseと呼ばれる）。
+ファイルは、~/data/reads [FIXME]　にある。paired-end シーケンスしているので（断片の両方から読んでいる）、６サンプルそれぞれ、２つずつファイルがある(Read1, Read2もしくはforward, reverseと呼ばれる）。
 
-* condition Dark, rep#1: 2D_rep1_R1.fastq, 2D_rep1_R2.fastq [R1: Read1 (Fwd); R2: Read2 (Rev) 以下同様]
-* condition Dark, rep#2: 2D_rep2_R1.fastq, 2D_rep2_R2.fastq
-* condition Dark, rep#3: 2D_rep3_R1.fastq, 2D_rep3_R2.fastq
-* condition Light, rep#1: 2D2L_rep1_R1.fastq, 2D2L_rep1_R2.fastq
-* condition Light, rep#2: 2D2L_rep2_R1.fastq, 2D2L_rep2_R2.fastq
-* condition Light, rep#3: 2D2L_rep3_R1.fastq, 2D2L_rep3_R2.fastq
+* 実験条件＝2日間暗条件, 繰り返し実験#1: 2D_rep1_R1.fastq, 2D_rep1_R2.fastq [R1: Read1 (Fwd); R2: Read2 (Rev) 以下同様]
+* 実験条件＝2日間暗条件 繰り返し実験#2: 2D_rep2_R1.fastq, 2D_rep2_R2.fastq
+* 実験条件＝2日間暗条件, 繰り返し実験#3: 2D_rep3_R1.fastq, 2D_rep3_R2.fastq
+* 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#1: 2D2L_rep1_R1.fastq, 2D2L_rep1_R2.fastq
+* 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#2: 2D2L_rep2_R1.fastq, 2D2L_rep2_R2.fastq
+* 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#3, 2D2L_rep3_R1.fastq, 2D2L_rep3_R2.fastq
 
 Reference
 
-* genome sequence: genome.fa
-* gene annotation: genes.gtf
-* gene annotation: genes_except_chr5.gtf (genes.gtfからchr5上の情報を除いたもの)
+* genome sequence: genome.fa -- シロイヌナズナのゲノムシーケンス。FASTA フォーマット。
+* gene annotation: genes.gtf -- シロイヌナズナの遺伝子アノテーション情報。GTF フォーマット。
 
 Software
 
-* hisat2 (installed)
-* stringtie (installed)
-* samtools (installed)
-* edgeR (installed)
+* hisat2 
+* stringtie
+* samtools
+* edgeR
 
-## Setup
-### Setup environment
+上記環境構築のステップでインストール済み。
+
+## Preparation
+### Preparation environment
 
 case2 ディレクトリをつくり、以下の解析はその下で作業しよう。
 
