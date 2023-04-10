@@ -122,9 +122,11 @@ Software
 $ mkdir project-1
 $ cd project-1
 ```
-入力データにアクセスしやすいようにシンボリックリンクを貼っておこう。 FIXME
+ファイルにアクセスしやすいようにシンボリックリンクを貼っておこう。
 ```
-$ ln -s 
+ln -s ../data/genome.fa
+ln -s ../data/genes.gtf
+ln -s ../data/reads
 ```
 
 
@@ -154,18 +156,26 @@ data/reads/2D_rep3_R2.fastq.gz    FASTQ   DNA    430,418  32,648,214       50   
 
 ## ゲノムへのマッピングをhisat2で行う
 
-### Build hisat2 index from reference genome
+### hisat2検索用のインデックスを作成
+
+hisat2で検索するためにはリファレンスゲノムの配列をインデックス化する準備が必要
 
 ```
 hisat2-build ../genome.fa genome
 ```
 
-### Run hisat2
+genome.1.ht2　など８つのファイルが生成される。
 
+### hisat2を使ってマッピング
 
+hisat2を使ってリード配列をゲノム（上記で作成したインデックスを利用）にマッピングする。
+
+（例）
 ```
-$ hisat2 -p 4 --dta -x genome -1 ../2D_rep1_R1.fastq -2 ../2D_rep1_R2.fastq -S 2D_rep1.sam
+$ hisat2 -p 4 --dta -x genome -1 reads/2D_rep1_R1.fastq -2 ../2D_rep1_R2.fastq -S 2D_rep1.sam
 ```
+オプションの説明
+
 
 他の５つも同様に。
 
