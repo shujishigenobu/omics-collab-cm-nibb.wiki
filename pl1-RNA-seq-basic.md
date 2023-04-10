@@ -168,13 +168,40 @@ genome.1.ht2　など８つのファイルが生成される。
 
 ### hisat2を使ってマッピング
 
-hisat2を使ってリード配列をゲノム（上記で作成したインデックスを利用）にマッピングする。
+hisat2を使ってリード配列をゲノム（上記で作成したインデックスを利用）にマッピングする。まず、hisat2コマンドの使い方を確認。
+
+```
+hisat2 --help
+
+Usage:
+  hisat2 [options]* -x <ht2-idx> {-1 <m1> -2 <m2> | -U <r>} [-S <sam>]
+
+  <ht2-idx>  Index filename prefix (minus trailing .X.ht2).
+  <m1>       Files with #1 mates, paired with files in <m2>.
+             Could be gzip'ed (extension: .gz) or bzip2'ed (extension: .bz2).
+  <m2>       Files with #2 mates, paired with files in <m1>.
+             Could be gzip'ed (extension: .gz) or bzip2'ed (extension: .bz2).
+  <r>        Files with unpaired reads.
+             Could be gzip'ed (extension: .gz) or bzip2'ed (extension: .bz2).
+  <sam>      File for SAM output (default: stdout)
+
+  <m1>, <m2>, <r> can be comma-separated lists (no whitespace) and can be
+  specified many times.  E.g. '-U file1.fq,file2.fq -U file3.fq'.
+
+以下略
+```
+-x の後に先ほど作成したインデックス名。今回はpaired-endシーケンスなので、-1と-2オプションでそれぞれRead1, Read2のファイル名を指定。出力はsamフォーマットで欲しいので、-Sの後に出力先のファイル名。
 
 （例）
 ```
-$ hisat2 -p 4 --dta -x genome -1 reads/2D_rep1_R1.fastq -2 ../2D_rep1_R2.fastq -S 2D_rep1.sam
+hisat2 -p 4 --dta -x genome -1 reads/2D_rep1_R1.fastq.gz -2 reads/2D_rep1_R2.fastq.gz -S 2D_rep1.sam
 ```
-オプションの説明
+
+その他のオプションの説明
+
+* -p:  number of alignment threads。利用している計算機環境に合わせて設定する。今回使っているEC2はvCPUが４つなので４以下を指定。
+* --dta:  reports alignments tailored for transcript assemblers
+
 
 
 他の５つも同様に。
