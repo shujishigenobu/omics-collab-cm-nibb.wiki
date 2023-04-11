@@ -220,13 +220,15 @@ hisat2実行時にmappning stats情報がreportされる。これは記録して
 また後述のmultiqcで、さらにまとめたreportを得ることもできる。
 
 ```
-$ hisat2 -p 4 --dta --new-summary --summary-file 2D_rep1.summary -x genome -1 reads/2D_rep1_R1.fastq -2 reads/2D_rep1_R2.fastq -S 2D_rep1.sam
+$ hisat2 -p 4 --dta --new-summary --summary-file 2D_rep1.summary -x genome -1 reads/2D_rep1_R1.fastq.gz -2 reads/2D_rep1_R2.fastq.gz -S 2D_rep1.sam
 ```
 
-## Convert SAM to BAM
+## SAM フォーマットから BAMへの変換
+
+hisat2の結果ファイルをSAMフォーマットからBAMに変換する。さらにインデックスを作成する。これらの処理には、samtoolsを使う。
 
 ```
-samtools sort -@ 4 -o 2D_rep1.sorted.bam  2D_rep1.sam
+samtools sort -@ 3 -o 2D_rep1.sorted.bam  2D_rep1.sam
 samtools index 2D_rep1.sorted.bam
 ```
 
@@ -234,7 +236,7 @@ samtools index 2D_rep1.sorted.bam
 ```bash
 for f in *sam
 do 
-  samtools sort -o `basename $f .sam`.sorted.bam $f
+  samtools sort -@ 3 -o `basename $f .sam`.sorted.bam $f
 done
 
 for f in *bam
