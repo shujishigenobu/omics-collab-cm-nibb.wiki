@@ -129,6 +129,10 @@ ln -s ../data/genes.gtf
 ln -s ../data/reads
 ```
 
+インストールしたconda環境をactivateする（まだであれば）
+```
+conda activate tutorial-rnaseq
+```
 
 ### Sequence reads
 
