@@ -246,20 +246,20 @@ done
 ```
 
 
-### IGV
+### ゲノムブラウザでマッピング結果を可視化
 
-IGV で可視化。
+ゲノムブラウザIGV上で、マッピング結果を可視化する。
 
 1. 手元のマシンに全ての ```sorted.bam``` を ```scp``` コマンドで転送してくること。
 
-1. IGVを立上げる。
+2. IGVを立上げる。
 
-1. メニュー ```Genomes > Load Genome From File...``` で ```ｇenome.fa``` を選択、```File > Load from File ...``` 
+3. メニュー ```Genomes > Load Genome From File...``` で ```ｇenome.fa``` を選択、```File > Load from File ...``` 
 で ```genes.gtf``` を選択
 
-1. ```File > Load from File ...``` で作製した ```.sorted.bam``` を読み込む
+4. ```File > Load from File ...``` で作製した ```.sorted.bam``` を読み込む
 
-1. 適当にズームアップする。
+5. 適当にズームアップする。
 
 
 <img src="https://raw.githubusercontent.com/nibb-gitc/gitc2015a-rnaseq/master/images4wiki/ws_2012_000661.png" width="320">
@@ -268,17 +268,17 @@ IGV で可視化。
 
 
 ## Transcript assembly and quantification with StringTie
-ここでは-eは付けず、-Gで指定したgtfファイルに記載の遺伝子モデルと共に、新規な遺伝子の発見も目指す。
+
 ```
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
-$ stringtie -p 4 -G ../genes.gtf -o stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
+ stringtie -p 4 -e -G genes.gtf -o stringtie_count_no_e/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
+ stringtie -p 4 -e -G genes.gtf -o stringtie_count_no_e/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
+ stringtie -p 4 -e -G genes.gtf -o stringtie_count_no_e/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
+ stringtie -p 4 -e -G genes.gtf -o stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
+ stringtie -p 4 -e -G genes.gtf -o stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
+ stringtie -p 4 -e -G genes.gtf -o stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
 ```
 
-less コマンドstringtie_count/2D2L_rep2/2D2L_rep2.gtf 等gtfの中身を確認しておく。
+ここれは、-e オプションをつけることによりgtfファイルに記載されている遺伝子モデルのみを解析対象にする。もし-eをつけなければ新規の遺伝子を探索する。
 
 出力されたgtfファイルのリストを作成
 sample.list
