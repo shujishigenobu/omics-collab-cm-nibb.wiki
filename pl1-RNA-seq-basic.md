@@ -92,12 +92,12 @@ Input reads
 
 ファイルは、~/data/reads [FIXME]　にある。paired-end シーケンスしているので（断片の両方から読んでいる）、６サンプルそれぞれ、２つずつファイルがある(Read1, Read2もしくはforward, reverseと呼ばれる）。
 
-* 実験条件＝2日間暗条件, 繰り返し実験#1: 2D_rep1_R1.fastq, 2D_rep1_R2.fastq [R1: Read1 (Fwd); R2: Read2 (Rev) 以下同様]
-* 実験条件＝2日間暗条件 繰り返し実験#2: 2D_rep2_R1.fastq, 2D_rep2_R2.fastq
-* 実験条件＝2日間暗条件, 繰り返し実験#3: 2D_rep3_R1.fastq, 2D_rep3_R2.fastq
-* 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#1: 2D2L_rep1_R1.fastq, 2D2L_rep1_R2.fastq
-* 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#2: 2D2L_rep2_R1.fastq, 2D2L_rep2_R2.fastq
-* 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#3, 2D2L_rep3_R1.fastq, 2D2L_rep3_R2.fastq
+* 2D_rep1: 実験条件＝2日間暗条件, 繰り返し実験#1: 2D_rep1_R1.fastq, 2D_rep1_R2.fastq [R1: Read1 (Fwd); R2: Read2 (Rev) 以下同様]
+* 2D_rep2: 実験条件＝2日間暗条件 繰り返し実験#2: 2D_rep2_R1.fastq, 2D_rep2_R2.fastq
+* 2D_rep3: 実験条件＝2日間暗条件, 繰り返し実験#3: 2D_rep3_R1.fastq, 2D_rep3_R2.fastq
+* 2D2L_rep1: 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#1: 2D2L_rep1_R1.fastq, 2D2L_rep1_R2.fastq
+* 2D2L_rep2: 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#2: 2D2L_rep2_R1.fastq, 2D2L_rep2_R2.fastq
+* 2D2L_rep3: 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#3, 2D2L_rep3_R1.fastq, 2D2L_rep3_R2.fastq
 
 Reference
 
@@ -200,21 +200,17 @@ hisat2 -p 4 --dta -x genome -1 reads/2D_rep1_R1.fastq.gz -2 reads/2D_rep1_R2.fas
 その他のオプションの説明
 
 * -p:  number of alignment threads。利用している計算機環境に合わせて設定する。今回使っているEC2はvCPUが４つなので４以下を指定。
-* --dta:  reports alignments tailored for transcript assemblers
-
-
+* --dta:  report alignments tailored for transcript assemblers including StringTie. この後、StringTieを使うので、このオプションをつける。
 
 他の５つも同様に。
 
 ```
-$ hisat2 -p 4 --dta -x genome -1 ../2D_rep2_R1.fastq -2 ../2D_rep2_R2.fastq -S 2D_rep2.sam
-$ hisat2 -p 4 --dta -x genome -1 ../2D_rep3_R1.fastq -2 ../2D_rep3_R2.fastq -S 2D_rep3.sam
-$ hisat2 -p 4 --dta -x genome -1 ../2D2L_rep1_R1.fastq -2 ../2D2L_rep1_R2.fastq -S 2D2L_rep1.sam
-$ hisat2 -p 4 --dta -x genome -1 ../2D2L_rep2_R1.fastq -2 ../2D2L_rep2_R2.fastq -S 2D2L_rep2.sam
-$ hisat2 -p 4 --dta -x genome -1 ../2D2L_rep3_R1.fastq -2 ../2D2L_rep3_R2.fastq -S 2D2L_rep3.sam
+$ hisat2 -p 4 --dta -x genome -1 reads/2D_rep2_R1.fastq -2 reads/2D_rep2_R2.fastq -S 2D_rep2.sam
+$ hisat2 -p 4 --dta -x genome -1 reads/2D_rep3_R1.fastq -2 reads/2D_rep3_R2.fastq -S 2D_rep3.sam
+$ hisat2 -p 4 --dta -x genome -1 reads/2D2L_rep1_R1.fastq -2 reads/2D2L_rep1_R2.fastq -S 2D2L_rep1.sam
+$ hisat2 -p 4 --dta -x genome -1 reads/2D2L_rep2_R1.fastq -2 reads/2D2L_rep2_R2.fastq -S 2D2L_rep2.sam
+$ hisat2 -p 4 --dta -x genome -1 reads/2D2L_rep3_R1.fastq -2 reads/2D2L_rep3_R2.fastq -S 2D2L_rep3.sam
 ```
-
-*-p は使うCPU coreを指定するオプション。使用するコンピュータのスペックに合わせて。
 
 ### Inspect Results
 
@@ -224,7 +220,7 @@ hisat2実行時にmappning stats情報がreportされる。これは記録して
 また後述のmultiqcで、さらにまとめたreportを得ることもできる。
 
 ```
-$ hisat2 -p 4 --dta --new-summary --summary-file ../2D_rep1.summary -x genome -1 ../2D_rep1_R1.fastq -2 ../2D_rep1_R2.fastq -S 2D_rep1.sam
+$ hisat2 -p 4 --dta --new-summary --summary-file 2D_rep1.summary -x genome -1 reads/2D_rep1_R1.fastq -2 reads/2D_rep1_R2.fastq -S 2D_rep1.sam
 ```
 
 ## Convert SAM to BAM
