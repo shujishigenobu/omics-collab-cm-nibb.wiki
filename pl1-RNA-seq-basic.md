@@ -252,6 +252,8 @@ done
 
 ### ゲノムブラウザでマッピング結果を可視化
 
+（編集注：このセクションは改変を検討中。IGVのローカル環境のインストールの説明を上でまだ行っていない。AWSからデータダウンロードには費用がかかる。）
+
 ゲノムブラウザIGV上で、マッピング結果を可視化する。
 
 1. 手元のマシンに全ての ```sorted.bam``` を ```scp``` コマンドで転送してくること。
@@ -282,103 +284,52 @@ done
  stringtie -p 4 -e -G genes.gtf -o stringtie_count/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
 ```
 
-ここれは、-e オプションをつけることによりgtfファイルに記載されている遺伝子モデルのみを解析対象にする。もし-eをつけなければ新規の遺伝子を探索する。
+-e オプションをつけることにより、-Gで指定したgtfファイルに記載されている遺伝子モデルのみを解析対象にする。（もし-eをつけなければ新規の遺伝子を探索する）。これらのコマンドにより、この後の解析に用いるカウント情報が含まれる新たなgtfファイルが、-oで指定するファイルへ出力される。
 
-出力されたgtfファイルのリストを作成
-sample.list
-```
-stringtie_count_no_e/2D_rep1/2D_rep1.gtf
-stringtie_count_no_e/2D_rep2/2D_rep2.gtf
-stringtie_count_no_e/2D_rep3/2D_rep3.gtf
-stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf
-stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf
-stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf
-```
-ここではcommand user interfaceで以下の流れで作製
-```
-emacs sample.list
-stringtie_count_no_e/2D_rep1/2D_rep1.gtf
-stringtie_count_no_e/2D_rep2/2D_rep2.gtf
-stringtie_count_no_e/2D_rep3/2D_rep3.gtf
-stringtie_count_no_e/2D2L_rep1/2D2L_rep1.gtf
-stringtie_count_no_e/2D2L_rep2/2D2L_rep2.gtf
-stringtie_count_no_e/2D2L_rep3/2D2L_rep3.gtf
-C-x C-c　←ctrlキーを押しながらxおよびc
-y ←で確認
-```
 
-元のgene.gtfファイルに新規に見出されたgtfがmergeされたgtfファイルが出力される。
+## 遺伝子ごとのリードのカウントをテーブル形式で出力する
+
+上記のstringtieの結果のgtf出力から、遺伝子ごとにリードが何個あるのかのカウントデータをテーブル形式で出力する。つまり,
+
+行：遺伝子数 x 列：条件数
+
+のテーブル（matrix）を作成する。この形式のテーブルは、多くの遺伝子発現解析、発現変動の統計解析やネットワーク解析のツールで入力情報として求められる。
+
+stringtieのgtf出力をカウントデータに変換するには、strinttieの開発者が提供している、prepDE.py　スクリプトを利用する。今回はbiocondaセットアップ時にインストール済みであり、パスも通っている。
 
 ```
-stringtie --merge -p 4 -G ../genes.gtf -o stringtie_merged_no_e.gtf sample.list
-
-```
-## Inspect new anntation
-
-gffcompareを使って、stringtie mergeによって追加されたgtf情報を確認
-
-```
-gffcompare -r ../genes.gtf -o merged stringtie_merged_no_e.gtf
-```
-merged.statsを見る、以下新規に229のexonが見出されている。
-```
-# gffcompare v0.12.6 | Command line was:
-#gffcompare -r ../genes.gtf -o merged stringtie_merged_no_e.gtf
-#
-
-#= Summary for dataset: stringtie_merged_no_e.gtf 
-#     Query mRNAs :   44126 in   33311 loci  (32630 multi-exon transcripts)
-#            (7113 multi-transcript loci, ~1.3 transcripts per locus)
-# Reference mRNAs :   41611 in   33350 loci  (30130 multi-exon)
-# Super-loci w/ reference transcripts:    33274
-#-----------------| Sensitivity | Precision  |
-        Base level:   100.0     |    99.5    |
-        Exon level:    99.6     |    97.5    |
-      Intron level:   100.0     |    99.1    |
-Intron chain level:   100.0     |    92.3    |
-  Transcript level:    99.9     |    94.2    |
-       Locus level:    99.9     |    99.8    |
-
-     Matching intron chains:   30127
-       Matching transcripts:   41551
-              Matching loci:   33321
-
-          Missed exons:       0/169268  (  0.0%)
-           Novel exons:     229/171803  (  0.1%)
-        Missed introns:       0/127896  (  0.0%)
-         Novel introns:     232/129089  (  0.2%)
-           Missed loci:       0/33350   (  0.0%)
-            Novel loci:      37/33311   (  0.1%)
-
- Total union super-loci across all input datasets: 33311 
-44126 out of 44126 consensus transcripts written in merged.annotated.gtf (0 discarded as redundant)
+prepDE.py -i stringtie_count
 ```
 
-## Transcript quantification with StringTie
-再度、この新しいgtfファイルをrefとして、今度は-eを付加してカウントさせる。
+以下の２つの結果ファイルが生成される。
+
+* gene_count_matrix.csv
+* transcript_count_matrix.csv
+
+前者がgene（遺伝子）単位のカウントデータ、後者がtranscript（mRNA、スプライシングバリアンとが存在する場合は別々にカウント)単位のカウントデータ。多くの解析は遺伝子単位で行うので、主に前者のファイルを使う。
+
+less コマンド, wc コマンドで内容確認
+
+(ex)
 ```
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D_rep1/2D_rep1.gtf 2D_rep1.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D_rep2/2D_rep2.gtf 2D_rep2.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D_rep3/2D_rep3.gtf 2D_rep3.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D2L_rep1/2D2L_rep1.gtf 2D2L_rep1.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D2L_rep2/2D2L_rep2.gtf 2D2L_rep2.sorted.bam
-$ stringtie -p 4 -e -G stringtie_merged_no_e.gtf -o stringtie_count_e/2D2L_rep3/2D2L_rep3.gtf 2D2L_rep3.sorted.bam
+gene_id,2D2L_rep1,2D2L_rep2,2D2L_rep3,2D_rep1,2D_rep2,2D_rep3
+AT1G01020|ARV1,8,8,4,5,0,19
+AT1G01060|LHY,3,3,0,0,0,4
+AT1G01070|AT1G01070,11,9,4,0,0,0
+AT1G01040|DCL1,36,18,22,24,42,18
+AT1G01046|MIR838A,0,0,1,0,0,0
+AT1G01050|AtPPa1,67,70,54,45,33,25
+AT1G01080|AT1G01080,76,58,58,68,38,55
+...
+
+wc gene_count_matrix.csv
+  33603   33680 1140286 gene_count_matrix.csv
 ```
+カンマ区切りのCSVフォーマットであること、33602 x 6 の matrixであることがわかる。
 
-## Build count matrix
+## edgeR による発現変動解析 -- 2D2L / 2D の条件の違いで統計的に有意に発現が異なる遺伝子を同定する
 
-prepDE.pyあるいはprepDE.py3 を使う。(stringtie開発者がedgeR / DEseq2用に提供)
-
-```
-$ prepDE.py3 -i stringtie_count_e
-```
-
-Results => transcript_count_matrix.csv, gene_count_matrix.csv
-
-less コマンドで確認
-
-
-## DEG test using edgeR
+DEG test using edgeR
 ```R
 > library(edgeR)
 > dat <- read.csv("gene_count_matrix.csv",row.names=1)
