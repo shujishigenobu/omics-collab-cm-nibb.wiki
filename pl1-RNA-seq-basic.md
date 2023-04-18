@@ -1,6 +1,6 @@
 # RNA-seq Basic
 
-この演習ではシロイヌナズナを材料に、RNA-seq解析のパイプラインを学ぶ。シロイヌナズナ(_Arabidopsis thaliana_)はアブラナ科の植物でモデル植物として広く研究されている。今回の実験では、明暗異なる２条件で生育した植物の遺伝子発現を比較するためにRNA-seq解析を行った。条件は、2D sample (2-day dark；2日間暗環境で生育させた黄色芽生え)と2D2L sample (2-day dark + 2-day light; 2日間暗環境で生育させた後に2日間明環境で生育させた緑化芽生え）の２つ。それぞれ繰り替えし実験を3回行った(biological replicates)。つまり２条件x3反復＝６サンプル、となる。それぞれのサンプル植物から定法に従ってRNAを抽出し、ショートリード型次世代シーケンサーIllumina用のRNA-seqライブラリを作成した。完成したライブラリはIllumina社のMiSeqでpaired-end（インサートの両端を読む）の条件で76bpずつシークエンスした。今回の演習で提供するシーケンスデータは、シーケンサーから得られた生リードをすでに前処理 (cutadaptを利用して無駄なアダプター配列や質の低い配列を除去)してある。
+この演習ではシロイヌナズナを材料に、RNA-seq解析のパイプラインを学ぶ。シロイヌナズナ(_Arabidopsis thaliana_)はアブラナ科の植物でモデル植物として広く研究されている。今回の実験では、明暗異なる２条件で生育した植物の遺伝子発現を比較するためにRNA-seq解析を行った。条件は、2D sample (2-day dark；2日間暗環境で生育させた黄色芽生え)と2D2L sample (2-day dark + 2-day light; 2日間暗環境で生育させた後に2日間明環境で生育させた緑化芽生え）の２つ。簡便のため、前者2D2Lサンプルを「明」条件、後者2Dサンプルを「暗」条件と、以下記す。明暗２条件、それぞれ繰り替えし実験を3回行った(biological replicates)。つまり２条件x3反復＝６サンプル、となる。それぞれのサンプル植物から定法に従ってRNAを抽出し、ショートリード型次世代シーケンサーIllumina用のRNA-seqライブラリを作成した。完成したライブラリはIllumina社のMiSeqでpaired-end（インサートの両端を読む）の条件で76bpずつシークエンスした。今回の演習で提供するシーケンスデータは、シーケンサーから得られた生リードをすでに前処理 (cutadaptを利用して無駄なアダプター配列や質の低い配列を除去)してある。
 
 この演習の目標は、HISAT2 -> StringTie -> edgeR のパイプラインの学習を通して、明暗条件の差で発現の差がある遺伝子=DEG (differential expressed genes)を同定することである。
 
@@ -74,7 +74,7 @@ conda install bioconductor-edger=3.40.0
 conda install seqkit=2.4.0
 ```
 
-ここから下の記述は、オンプレ用のチュートリアルのコピペ。順次改訂する。(重信 230322)
+（編集注：以下ほぼ完成。重信 2023-4-18。何かコメントあれば、本文中にコメント残してもらうか、issuesにてお願いします。）
 
 ## Overview
 
@@ -92,12 +92,14 @@ Input reads
 
 ファイルは、~/data/reads [FIXME]　にある。paired-end シーケンスしているので（断片の両方から読んでいる）、６サンプルそれぞれ、２つずつファイルがある(Read1, Read2もしくはforward, reverseと呼ばれる）。
 
-* 2D_rep1: 実験条件＝2日間暗条件, 繰り返し実験#1: 2D_rep1_R1.fastq, 2D_rep1_R2.fastq [R1: Read1 (Fwd); R2: Read2 (Rev) 以下同様]
-* 2D_rep2: 実験条件＝2日間暗条件 繰り返し実験#2: 2D_rep2_R1.fastq, 2D_rep2_R2.fastq
-* 2D_rep3: 実験条件＝2日間暗条件, 繰り返し実験#3: 2D_rep3_R1.fastq, 2D_rep3_R2.fastq
-* 2D2L_rep1: 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#1: 2D2L_rep1_R1.fastq, 2D2L_rep1_R2.fastq
-* 2D2L_rep2: 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#2: 2D2L_rep2_R1.fastq, 2D2L_rep2_R2.fastq
-* 2D2L_rep3: 実験条件＝2日間暗条件の後2日間明条件, 繰り返し実験#3, 2D2L_rep3_R1.fastq, 2D2L_rep3_R2.fastq
+* 2D_rep1: 実験条件＝暗, 繰り返し実験#1: 2D_rep1_R1.fastq, 2D_rep1_R2.fastq [R1: Read1 (Fwd); R2: Read2 (Rev) 以下同様]
+* 2D_rep2: 実験条件＝暗 繰り返し実験#2: 2D_rep2_R1.fastq, 2D_rep2_R2.fastq
+* 2D_rep3: 実験条件＝暗, 繰り返し実験#3: 2D_rep3_R1.fastq, 2D_rep3_R2.fastq
+* 2D2L_rep1: 実験条件＝明, 繰り返し実験#1: 2D2L_rep1_R1.fastq, 2D2L_rep1_R2.fastq
+* 2D2L_rep2: 実験条件＝明, 繰り返し実験#2: 2D2L_rep2_R1.fastq, 2D2L_rep2_R2.fastq
+* 2D2L_rep3: 実験条件＝明, 繰り返し実験#3, 2D2L_rep3_R1.fastq, 2D2L_rep3_R2.fastq
+
+実験条件正確には、2D=2日間暗、2D2L=2日間暗の後2日間明
 
 Reference
 
