@@ -17,7 +17,7 @@ Setting
 
 * OS: Ubuntu 22.04LTS
 * instance type: t3a.xlarge
-* EBS: 30GB type=gp3 （もう少し少なめでも大丈夫かも）
+* EBS: 30GB type=gp3
 
 ## 環境構築 ソフトウェアインストール
 
