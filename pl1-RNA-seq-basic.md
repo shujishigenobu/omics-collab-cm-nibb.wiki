@@ -329,11 +329,23 @@ wc gene_count_matrix.csv
 
 ## edgeR による発現変動解析 -- 2D2L / 2D の条件の違いで統計的に有意に発現が異なる遺伝子を同定する
 
-DEG test using edgeR
+前ステップまでで得られた遺伝子発現カウントデータに基づいて、2D2L と 2D の２つの条件で統計的に有意に発現レベルが異なる遺伝子を見つける。ここでは、Rのライブラリの一つであるedgeRを用いて２群間比較のパイプラインをR環境で実施する。
+
+コマンドラインにてR環境を起動する。
+
+```
+$ R
+```
+
+以下R環境
+
 ```R
-> library(edgeR)
+> library(edgeR) # edgeRライブラリを読み込む
+
+# 前ステップまでで得られた遺伝子ごとのリードカウントデータ（CSVフォーマット）を読み込む。データフレームに格納される。
 > dat <- read.csv("gene_count_matrix.csv",row.names=1)
-> head(dat)
+
+> head(dat) # 適切に入力できたか確認
                     X2D2L_rep1 X2D2L_rep2 X2D2L_rep3 X2D_rep1 X2D_rep2 X2D_rep3
 MSTRG.1|ARV1                 8          8          4        5        0       19
 AT1G01060|LHY                3          3          0        0        0        4
@@ -342,13 +354,40 @@ MSTRG.6|DCL1                36         18         22       24       42       18
 MSTRG.6|MIR838A              0          0          1        0        0        0
 MSTRG.7|AtPPa1              67         70         54       45       33       25
 
-group <- c(rep("2D2L", 3), rep("2D", 3))
-D <- DGEList(dat, group=group)
-D <- calcNormFactors(D)
-D <- estimateCommonDisp(D)
-D <- estimateTagwiseDisp(D)
+# ここからedgeRを使った解析
+> grp <- c(rep("2D2L", 3), rep("2D", 3)) # ６サンプルがそれぞれ２条件のどちらに属するか定義
+> grp
+[1] "2D2L" "2D2L" "2D2L" "2D"   "2D"   "2D"
 
+> D <- DGEList(dat, group=grp) # 先ほど読み込んだカウントデータのデータフレームをedgeRで扱うためのオブジェクトに変換する。
+> D <- calcNormFactors(D, method="TMM")        # Normalization （標準化）
+> D <- estimateCommonDisp(D)                   # 実データから確率分布（負の二項分布）のパラメータ推定 step-1
+> D <- estimateTagwiseDisp(D)                  # 実データから確率分布（負の二項分布）のパラメータ推定 step-2
+
+# ここまでで準備完了。上記ステップで推定された各種パラメータを確認しておく。
+
+> D$samples # normalization の効果を確認
+           group lib.size norm.factors
+X2D2L_rep1  2D2L   987874    1.0267383
+X2D2L_rep2  2D2L   824228    0.9305706
+X2D2L_rep3  2D2L   689697    0.9888950
+X2D_rep1      2D   597188    1.0250815
+X2D_rep2      2D   516354    1.1027216
+X2D_rep3      2D   655218    0.9363031
+
+> D$common.dispersion #負の二項分布のcommon dispersion
+[1] 0.243539
+> summary(D$tagwise.dispersion) #負の二項分布のtagごと（今回の場合場合遺伝子ごとの）dispersion
+    Min.  1st Qu.   Median     Mean  3rd Qu.     Max.
+0.003805 0.218418 0.318444 1.599216 2.219825 9.752049
+```
+
+それではいよいよ、発現変動遺伝子(Differential Expressed Genes; DEG)の同定。edgeRのexactTest関数を使う。これは上記のように推定されたデータの確率分布に基づいて、統計的に有意に条件間で発現レベルが異なるかどうかをtestする。
+
+```R
 > de.2D.vs.2D2L <- exactTest(D, pair=c("2D", "2D2L"))
+
+# pvalueが上位の遺伝子を見てみる
 > topTags(de.2D.vs.2D2L)
 Comparison of groups:  2D2L-2D 
                         logFC    logCPM       PValue          FDR
