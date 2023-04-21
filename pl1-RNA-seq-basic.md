@@ -8,6 +8,7 @@
 
 
 ## クラウド環境構築 AWS webコンソール編
+※ EC2のセットアップはSet up AWSページへ移植予定
 
 Notes: 重信がウェブコンソールでEC2を作成した時の画面のキャプチャがこちら。
 
@@ -19,27 +20,25 @@ Setting
 * instance type: t3a.xlarge
 * EBS: 30GB type=gp3
 
+※ --- ここまで ---
+
 ## 環境構築 ソフトウェアインストール
 
-このセクション、2023-3-22　重信初稿
+ssh でEC2へログインします。
 
-ssh でEC2にログイン
+※ Set up AWS へのSSH接続テストページを参照させる
 
-apt で必要最低限のソフトウェアをインストール
+apt で必要最低限のソフトウェアをインストールします。
 
 ```
-sudo apt-get update
-sudo apt-get upgrade
+sudo apt-get update 
+sudo apt-get upgrade -y
 
-sudo apt install emacs-nox  # もしくは何らかのテキストエディタ
-sudo apt install unzip
+sudo apt install emacs-nox -y # もしくは何らかのテキストエディタ
+sudo apt install unzip -y
 ```
 
-今回のバイオインフォマティクス環境は基本的にbiocondaで整える。
-
-miniconda のinstall
-
-公式HPの指示通り。
+今回のバイオインフォマティクス環境は基本的にbiocondaを利用します。まずは miniconda のインストールをします。
 
 ```
 wget https://repo.anaconda.com/miniconda/Miniconda3-py310_23.1.0-1-Linux-x86_64.sh
@@ -47,7 +46,12 @@ bash Miniconda3-py310_23.1.0-1-Linux-x86_64.sh -b -p $HOME/miniconda
 source ~/miniconda/bin/activate
 conda init
 ```
+
 一度logout then login again.
+
+```
+exit
+```
 
 condanの設定
 ```
@@ -73,6 +77,10 @@ conda install samtools=1.16.1
 conda install bioconductor-edger=3.40.0
 conda install seqkit=2.4.0
 ```
+
+### Links
+- [Miniconda — conda documentation](https://docs.conda.io/en/latest/miniconda.html#linux-installers)
+- [Installing on Linux — conda 23\.3\.1 documentation](https://conda.io/projects/conda/en/stable/user-guide/install/linux.html)
 
 （編集注：以下ほぼ完成。重信 2023-4-18。何かコメントあれば、本文中にコメント残してもらうか、issuesにてお願いします。）
 
