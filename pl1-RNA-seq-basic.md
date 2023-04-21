@@ -78,6 +78,7 @@ conda activate tutorial-rnaseq
 プロンプトの前方に`(tutorial-rnaseq)`と表示されるようになります。
 
 ```
+# 表示例
 (tutorial-rnaseq) ubuntu@ip-10-0-1-230:~$
 ```
 
