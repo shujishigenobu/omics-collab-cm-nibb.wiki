@@ -68,11 +68,17 @@ conda config --set channel_priority strict -y
 
 ### Conda仮想環境作成
 
-このチュートリアル用に、conda environmentを作成
+このチュートリアル用に、conda environmentを作成します。
 
 ```
 conda create -n tutorial-rnaseq
 conda activate tutorial-rnaseq
+```
+
+プロンプトの前方に`(tutorial-rnaseq)`と表示されるようになります。
+
+```
+(tutorial-rnaseq) ubuntu@ip-10-0-1-230:~$
 ```
 
 condaによるソフトウェアのインストール
