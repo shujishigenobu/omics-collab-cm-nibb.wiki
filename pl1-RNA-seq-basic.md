@@ -60,10 +60,10 @@ ssh でEC2へログインをし直します。
 Bioconda チャンネルを追加します。
 
 ```
-conda config --add channels defaults
-conda config --add channels bioconda
-conda config --add channels conda-forge
-conda config --set channel_priority strict
+conda config --add channels defaults　-y
+conda config --add channels bioconda -y
+conda config --add channels conda-forge -y
+conda config --set channel_priority strict -y
 ```
 
 ### Conda仮想環境作成
