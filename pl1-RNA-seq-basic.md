@@ -47,19 +47,26 @@ source ~/miniconda/bin/activate
 conda init
 ```
 
-一度logout then login again.
+シェルの初期化を反映させるために一度ログアウトします。
 
 ```
 exit
 ```
 
-condanの設定
+ssh でEC2へログインをし直します。
+
+### Biocondaの設定
+
+Bioconda チャンネルを追加します。
+
 ```
 conda config --add channels defaults
 conda config --add channels bioconda
 conda config --add channels conda-forge
 conda config --set channel_priority strict
 ```
+
+### Conda仮想環境作成
 
 このチュートリアル用に、conda environmentを作成
 
@@ -77,6 +84,8 @@ conda install samtools=1.16.1
 conda install bioconductor-edger=3.40.0
 conda install seqkit=2.4.0
 ```
+
+Biocondaの環境設定は完了です。
 
 ### Links
 - [Miniconda — conda documentation](https://docs.conda.io/en/latest/miniconda.html#linux-installers)
