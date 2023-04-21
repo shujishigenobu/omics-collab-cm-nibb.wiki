@@ -190,6 +190,8 @@ data/reads/2D_rep3_R2.fastq.gz    FASTQ   DNA    430,418  32,648,214       50   
 
 hisat2で検索するためにはリファレンスゲノムの配列をインデックス化する準備が必要
 
+[Ohmura]ファイルパス修正: `./genome.fa`(シンボリックリンク) か`../data/genome.fa`のどちらかへ
+
 ```
 hisat2-build ../genome.fa genome
 ```
