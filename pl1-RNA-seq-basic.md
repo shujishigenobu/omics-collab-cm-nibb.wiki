@@ -251,10 +251,8 @@ hisat2 -p 4 --dta -x genome -1 reads/2D_rep1_R1.fastq.gz -2 reads/2D_rep1_R2.fas
 
 ### Inspect Results
 
-hisat2実行時にmappning stats情報がreportされる。これは記録しておくとよい。
+hisat2実行時にmappning stats情報がreportされる。これはマッピング率など実験の成否を評価できる数値であるので記録しておくとよい。あるいは以下のように、--new-summary --summary-fileのオプションを付けておくと、mappning stats情報が指定するファイルに出力される。
 
-あるいは以下、--new-summary --summary-fileのオプションを付けておくと、mappning stats情報が指定するファイルに出力される。
-また後述のmultiqcで、さらにまとめたreportを得ることもできる。
 
 ```
 $ hisat2 -p 4 --dta --new-summary --summary-file 2D_rep1.summary -x genome -1 reads/2D_rep1_R1.fastq.gz -2 reads/2D_rep1_R2.fastq.gz -S 2D_rep1.sam
