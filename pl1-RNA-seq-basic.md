@@ -6,6 +6,11 @@
 
 このパイプラインは[基礎生物学研究所 ゲノムインフォマティクストレーニングコース（GITC）](https://github.com/nibb-gitc/gitc2023mar-rnaseq/wiki)の演習問題 case2 をベースに、作成した。
 
+（参考）
+
+* [シロイヌナズナ _Arabidopsis thaliana_ とは？@基礎生物学研究所](https://www.nibb.ac.jp/webmag/field/okazaki/2005/05/arabidopsis.html)
+* [モデル生物の世界「シロイヌナズナ」（動画 基礎生物学研究所)](https://www.youtube.com/watch?v=wOJdo9vR8Qg)
+
 
 ## クラウド環境構築 AWS webコンソール編
 ※ EC2のセットアップはSet up AWSページへ移植予定
