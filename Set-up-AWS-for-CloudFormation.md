@@ -5,7 +5,7 @@
 下記ページより
 - [AWS アカウント開設](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS#aws-%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E9%96%8B%E8%A8%AD)
 - [SSH キーペアの作成](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS#ssh-%E3%82%AD%E3%83%BC%E3%83%9A%E3%82%A2%E3%81%AE%E4%BD%9C%E6%88%90)
-- CloudFormationテンプレートの[ダウンロード](wiki_data/files/aws-setup-template.yml)  
+- CloudFormationテンプレートの[ダウンロード](https://github.com/shujishigenobu/omics-collab-cm-nibb/blob/main/wiki_data/files/aws-setup-template.yml)  
 の作業をお願いいたします。
 
 # AWS の環境構築からはじめる
