@@ -143,7 +143,7 @@ EC2 は Elastic Compute Cloud（EC2）の略称です。仮想マシンを実行
 ### Mac
 
 ```
-chmode 600 ./handson.pem
+chmod 600 ./handson.pem
 ```
 
 ```
