@@ -17,7 +17,11 @@ AWS アカウントを開設していただき、初期ユーザーの作成を�
 
 [AWS の開発環境を設定する方法 \| はじめに](https://aws.amazon.com/jp/getting-started/guides/setup-environment/)
 
-実行対象のステップは以下の2つです。こちらの2ステップを実施してください。
+実行対象のステップは以下の2つです。
+
+<img width="1128" alt="AWS_の開発環境を設定する方法___はじめに" src="https://user-images.githubusercontent.com/12785436/237005550-ada64716-f135-47eb-a938-c056d359bd5d.png">
+
+こちらの2ステップを実施してください。
 
 1. アカウントの作成
   - [AWS の開発環境を設定する方法 \| モジュール 1](https://aws.amazon.com/jp/getting-started/guides/setup-environment/module-one/)
