@@ -51,3 +51,6 @@ Linux のディストリビューションは Bioinfomatics 環境セットア�
 
 ![screenshot_05](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/7811540b-6c7d-432a-bb4e-16ea69884916)
 
+画面遷移し数分ほど経過し更新すると「CREATE_COMPLETE」と表示されていれば構築完了です。
+
+![screenshot_06](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/03d4f6f2-c715-44f8-864b-b55f22d5e49c)
