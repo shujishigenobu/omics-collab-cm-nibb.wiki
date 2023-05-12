@@ -15,14 +15,15 @@ AWS マネジメントコンソールにログインしましょう。右上に�
 
 ## CloudFormationスタックの作成
 
-CloudFormationと呼ばれるAWSリソースの自動化されたデプロイメントを行うサービスを使用し、EC2 インスタンスと呼ばれる仮想マシンを AWS 上で起動します。
+CloudFormationと呼ばれるAWSリソースの自動化されたデプロイメントを行うサービスを使用し、EC2 インスタンスと呼ばれる仮想マシンを AWS 上で起動します。  
 Linux のディストリビューションは Bioinfomatics 環境セットアップ手順でよく利用されている Ubuntu を採用します。
 
-上部の検索ボックスに cloudformation と入力し、表示された CloudFormation をクリックして、CloudFormation の管理画面へ移動します。
+上部の検索ボックスに `cloudformation` と入力し、表示された **CloudFormation** をクリックして、CloudFormation の管理画面へ移動します。
 
 ![AWS Management Console - Google Chrome 2023-05-08 ](https://user-images.githubusercontent.com/129939301/236714306-5e78743c-d455-4eac-9638-2b6aa0525fd6.png)
 
-「スタックの作成」を選択します。
+「スタックの作成」を選択します。  
+
 ![CloudFormation - Google Chrome 2023-05-08 09 58 481](https://user-images.githubusercontent.com/129939301/236714321-fe8fc3b4-6ab2-48fc-8e0d-50495fb2c9f1.png)
 
 以下の通り選択します。
@@ -51,7 +52,7 @@ Linux のディストリビューションは Bioinfomatics 環境セットア�
 
 ![screenshot_05](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/7811540b-6c7d-432a-bb4e-16ea69884916)
 
-画面遷移し数分ほど経過し更新すると「CREATE_COMPLETE」と表示されていれば構築完了です。
+画面遷移し数分ほど経過し更新すると「CREATE_COMPLETE」と表示されていれば作成完了です。
 
 ![screenshot_06](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/03d4f6f2-c715-44f8-864b-b55f22d5e49c)
 
@@ -61,3 +62,10 @@ Linux のディストリビューションは Bioinfomatics 環境セットア�
 AWS CloudFormationは、テンプレートファイルを使用してAWSリソースを自動化し、インフラストラクチャのセットアップを簡素化します。  
 多数のAWSリソースをサポートし、状態の管理や自動ロールバックも可能です。  
 DevOpsに適しており、自動化されたAWSインフラストラクチャの管理とスケーラビリティを向上させます。
+
+## IPアドレスの確認
+
+作成完了後、「出力」タブを選択すると作成されたEC2インスタンスのIPアドレスが確認できます。  
+SSH接続する際に使用するため、IPアドレスを控えておいてください。
+
+![screenshot_07](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/54fcb7a6-aaa2-46c7-a552-8beed633b422)
