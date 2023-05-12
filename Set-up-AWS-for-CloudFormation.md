@@ -54,3 +54,10 @@ Linux のディストリビューションは Bioinfomatics 環境セットア�
 画面遷移し数分ほど経過し更新すると「CREATE_COMPLETE」と表示されていれば構築完了です。
 
 ![screenshot_06](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/03d4f6f2-c715-44f8-864b-b55f22d5e49c)
+
+### 補足
+
+#### CloudFormation  
+AWS CloudFormationは、テンプレートファイルを使用してAWSリソースを自動化し、インフラストラクチャのセットアップを簡素化します。  
+多数のAWSリソースをサポートし、状態の管理や自動ロールバックも可能です。  
+DevOpsに適しており、自動化されたAWSインフラストラクチャの管理とスケーラビリティを向上させます。
