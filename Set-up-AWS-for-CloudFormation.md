@@ -13,12 +13,6 @@
 
 AWS マネジメントコンソールにログインしましょう。右上に表示される文字が「東京」になっていない場合はクリックして東京へ変更してください。
 
-### 補足
-
-#### 東京リージョン
-
-「東京」と選択した箇所はリージョンと呼ばれています。AWS のリージョンとは、AWS が世界中に展開しているデータセンターの物理的な場所のことです。本演習では東京にあるデータセンターを利用します。
-
 ## CloudFormationスタックの作成
 
 CloudFormationと呼ばれるAWSリソースの自動化されたデプロイメントを行うサービスを使用し、EC2 インスタンスと呼ばれる仮想マシンを AWS 上で起動します。
@@ -31,8 +25,29 @@ Linux のディストリビューションは Bioinfomatics 環境セットア�
 「スタックの作成」を選択します。
 ![CloudFormation - Google Chrome 2023-05-08 09 58 481](https://user-images.githubusercontent.com/129939301/236714321-fe8fc3b4-6ab2-48fc-8e0d-50495fb2c9f1.png)
 
+以下の通り選択します。
+- 前提条件 - テンプレートの準備： テンプレートの準備完了
+- テンプレートの指定
+  - テンプレートソース： テンプレートファイルのアップロード
+  - テンプレートファイルのアップロード： 「ファイルの選択」 ※先にダウンロードした _**aws-setup-template.yml**_ を選択
 
+上記選択完了後、「次へ」を押下します。
 
+![screenshot_01](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/904744f4-3ca7-4d87-b2a2-1c75c7a5220a)
 
+以下の通り入力・選択します。
+- スタックの名前： `handson-aws`
+- KeyName： `handson` ※プルダウンで表示されるため先に作成したキーペアを選択します。
 
+上記選択完了後、「次へ」を押下します。
+
+![screenshot_03](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/0281e347-a797-4ca7-bd7c-343b4dadef25)
+
+下へスクロールし、何も変更せず「次へ」を押下します。
+
+![screenshot_04](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/a60078a6-516f-4204-b28a-76721ebcc3fc)
+
+下へスクロールし、何も変更せず「送信」を押下します。
+
+![screenshot_05](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/7811540b-6c7d-432a-bb4e-16ea69884916)
 
