@@ -94,16 +94,4 @@ EC2 は Elastic Compute Cloud（EC2）の略称です。仮想マシンを実行
 本演習では SSH 接続を許可するためのセキュリティグループの設定は厳しく制限していません。一般的には特定グローバル IP アドレスからのみアクセスを許可する設定を行い、SSH 接続できるアクセス元を制限してより安全な利用が推奨されています。
 
 ## SSH リモート接続
-### Mac
-
-```
-chmod 600 ./handson.pem
-```
-
-```
-ssh -i /path/key-pair-name.pem instance-user-name@instance-public-dns-name
-```
-
-```
-ssh -i ./handson.pem ubuntu@
-```
+TODO: リンク
