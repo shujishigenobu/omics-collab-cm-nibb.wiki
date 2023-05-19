@@ -63,7 +63,7 @@ ssh -i ~/.ssh/handson.pem ubuntu@<EC2インスタンスのパブリックIPア�
 
 ## Windows
 
-初回SSH接続時は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#wsl%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E5%88%9D%E5%9B%9E%E3%81%AE%E3%81%BF)から、2回目以降の場合は[こちら]()から実施してください。
+初回SSH接続時は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#wsl%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E5%88%9D%E5%9B%9E%E3%81%AE%E3%81%BF)から、2回目以降の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#ssh%E6%8E%A5%E7%B6%9A2%E5%9B%9E%E7%9B%AE%E4%BB%A5%E9%99%8D)から実施してください。
 
 ### wslのインストール（初回のみ）
 
