@@ -82,3 +82,10 @@ IaCとは、リソースをコードとして管理する手法です。
 
 ![k-hiraki-screenshot_01_2023_05_19_152801](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/644ac583-f846-42c9-bb8d-7010d0cb8089)
 
+## 注意
+
+下記ケースの場合、CloudFormationの削除が失敗または完了しない可能性があります。  
+- CloudFormationで作成されたVPC内に手動でEC2やその他サービスを起動している場合
+- CloudFormationで作成されたEC2に手動で設定を追加または変更を加えた場合
+
+手動で作成したものを削除してから、CloudFormationの削除を試みてください。
