@@ -102,7 +102,7 @@ PS C:\windows\system32>
 `Enter new UNIX username:` 任意のユーザ名  
 `New password:` 任意のパスワード  
 `Retype new password:` パスワードをもう一度入力  
-※パスワードを入力するは、パスワード自体は画面に表示されませんので注意してください。  
+※パスワードを入力する際は、パスワード自体は画面に表示されませんので注意してください。  
 また、のちほど使用するため覚えやすいものを設定してください。
 
 ![k-hiraki-screenshot_01_2023_05_19_121831](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/79a6c2a6-a6f7-4e1e-a124-f89b72c1a143)
