@@ -59,11 +59,26 @@ ssh -i ~/.ssh/handson.pem ubuntu@<EC2インスタンスのパブリックIPア�
 
 ### Windows
 
-### WSLのインストール
+#### WSLのインストール
 
 アプリの検索から`PowerShell`と入力し、右クリックし「管理者として実行」を選択します。
 
 ![k-hiraki-screenshot_01_2023_05_19_115534](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/2b01dc3b-e507-4930-8564-7651140f2948)
+
+PowerShell上で下記コマンドを実行します。
+
+```
+PS C:\windows\system32> wsl --install
+```
+
+下記が出力されたらインストールが完了です。  
+```
+Ubuntu はインストールされました。
+要求された操作は正常に終了しました。変更を有効にするには、システムを再起動する必要があります。
+PS C:\windows\system32>
+```
+
+**ご利用のPCを再起動する必要があるため、PC再起動をお願いいたします。**
 
 
 
