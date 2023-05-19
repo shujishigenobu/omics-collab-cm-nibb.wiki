@@ -1,7 +1,7 @@
-# SSH接続先情報の確認
+# SSH 接続先情報の確認
 
-実際にSSH接続の手順を実施する前に、  
-SSH接続に必要なIPアドレスまたはFQDNの確認を行います。
+実際にSSH 接続の手順を実施する前に、  
+SSH接続に必要な IP アドレスまたは FQDN の確認を行います。
 
 上部の検索窓に`EC2`と入力し、「EC2」を選択します。
 
@@ -12,33 +12,33 @@ SSH接続に必要なIPアドレスまたはFQDNの確認を行います。
 ![k-hiraki-screenshot_01_2023_05_19_102058](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/4d0cec06-8394-443d-bb61-bd1865e42df0)
 
 続いて①の箇所にチェックを入れると、下部が表示されます。  
-②または③が今回使用するIPアドレスまたはFQDNとなりますので、メモ帳等に控えてください。  
+②または③が今回使用する IP アドレスまたは FQDN となりますので、メモ帳等に控えてください。  
 
 ![k-hiraki-screenshot_01_2023_05_19_102231](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/a860487b-d18b-4d39-9509-a98c82f31ad5)
 
 > **warning**  
-> EC2は、停止することが可能です。  
-> EC2を停止した場合、上記のIPアドレスまたはFQDNは別のものに置き換わってしまうため、  
-> 再度起動する場合には、もう一度IPアドレスまたはFQDNの確認をお願いいたします。
+> EC2 は、停止することが可能です。  
+> EC2 を停止した場合、上記の IP アドレスまたは FQDN は別のものに置き換わってしまうため、  
+> 再度起動する場合には、もう一度 IP アドレスまたは FQDN の確認をお願いいたします。
 
 ## 補足
 
-### IPアドレス
+### IP アドレス
 
 インターネット上のデバイスを識別するための一意の番号です。  
-コンピューターやスマートフォンなど、インターネットに接続された機器はそれぞれIPアドレスを持ち、データの送受信に使用されます。  
-IPアドレスは数字の組み合わせで表され、例えば「192.0.2.0」のような形式です。
+コンピューターやスマートフォンなど、インターネットに接続された機器はそれぞれ IP アドレスを持ち、データの送受信に使用されます。  
+IP アドレスは数字の組み合わせで表され、例えば「192.0.2.0」のような形式です。
 
 ### FQDN  
 
 ウェブサイトやオンラインのリソースにアクセスするための完全なドメイン名です。例えば、「www.example.com」のような形式です。  
-FQDNは、人間が覚えやすい名前で、インターネット上の特定の場所を指定するために使用されます。  
-ウェブブラウザでFQDNを入力すると、対応するウェブサイトやサーバーにアクセスできます。
+FQDN は、人間が覚えやすい名前で、インターネット上の特定の場所を指定するために使用されます。  
+ウェブブラウザで FQDN を入力すると、対応するウェブサイトやサーバーにアクセスできます。
 
 # SSH リモート接続
 
-使用しているPC端末がMacの場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#mac)から、
-windowsの場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#windows)から実施してください。
+使用している PC 端末が Mac の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#mac)から、
+ windows の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#windows)から実施してください。
 
 ## Mac
 
@@ -55,10 +55,10 @@ mv <キーペアが保存されたファイルのパス> ~/.ssh
 ```
 chmod 600 ~/.ssh/handson.pem
 ```
-接続の準備ができたため下記コマンドでSSH リモート接続をします。
-<>の中に事前に確認したIPアドレスまたはFQDNを入力してください。
+接続の準備ができたため下記コマンドで SSH リモート接続をします。
+<>の中に事前に確認した IP アドレスまたは FQDN を入力してください。
 ```
-ssh -i ~/.ssh/handson.pem ubuntu@<EC2インスタンスのパブリックIPアドレス>
+ssh -i ~/.ssh/handson.pem ubuntu@< EC2 インスタンスのパブリックIPアドレス>
 
 例） ssh -i ~/.ssh/handson.pem ubuntu@52.119.161.5
 ```
@@ -67,13 +67,13 @@ ssh -i ~/.ssh/handson.pem ubuntu@<EC2インスタンスのパブリックIPア�
 
 初回SSH接続時は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#wsl%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E5%88%9D%E5%9B%9E%E3%81%AE%E3%81%BF)から、2回目以降の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#ssh%E6%8E%A5%E7%B6%9A2%E5%9B%9E%E7%9B%AE%E4%BB%A5%E9%99%8D)から実施してください。
 
-### wslのインストール（初回のみ）
+### wsl のインストール（初回のみ）
 
 アプリの検索から`PowerShell`と入力し、右クリックし「管理者として実行」を選択します。
 
 ![k-hiraki-screenshot_01_2023_05_19_115534](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/2b01dc3b-e507-4930-8564-7651140f2948)
 
-PowerShell上で下記コマンドを実行します。
+PowerShell 上で下記コマンドを実行します。
 
 ```
 wsl --install
@@ -94,9 +94,9 @@ PS C:\windows\system32>
 
 ![k-hiraki-screenshot_01_2023_05_19_134603](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/03dd09bd-7d11-4e70-a4ea-87257bf10a5e)
 
-**PCの再起動を促されるため、PC再起動をお願いいたします。**
+**PC の再起動を促されるため、PC 再起動をお願いいたします。**
 
-再起動完了後、ubuntuアプリが起動します。  
+再起動完了後、ubuntu アプリが起動します。  
 
 ![k-hiraki-screenshot_01_2023_05_19_121500](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/368035ed-5ae3-481b-9e22-bac409951a05)
 
@@ -114,13 +114,13 @@ PS C:\windows\system32>
 ![k-hiraki-screenshot_01_2023_05_19_115534](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/2b01dc3b-e507-4930-8564-7651140f2948)
 
 
-下記コマンドでWSLのデフォルトバージョンをWSL2にします。
+下記コマンドで WSL のデフォルトバージョンをWSL2にします。
 
 ```
 wsl --set-default-version 2
 ```
 
-下記コマンドでubuntuに切り替えます。  
+下記コマンドで ubuntu に切り替えます。  
 ここでプロンプト（コマンドの前にあらかじめ書かれているもの）が、  
 `PS C:\Users\hiraki.keisuke>`から`<ユーザ名>@<PC端末名>:/mnt/c/Users/<windowsユーザ名>$`に切り替わります。
 
@@ -141,7 +141,7 @@ sudo apt-get update
 sudo apt install gcc -y
 ```
 
-下記コマンドを実行して、キーペアをwsl上にコピーします。  
+下記コマンドを実行して、キーペアを wsl 上にコピーします。  
 パスの指定の仕方が若干異なりますので注意してください。
 
 ```
@@ -157,11 +157,11 @@ cp /mnt/c/Users/xxxxxxx/Downloads/handson.pem /tmp/
 sudo chmod 600 /tmp/handson.pem
 ```
 
-下記コマンドでSSH接続します。  
-ここで事前に控えたEC2インスタンスのIPアドレス または FQDN  
+下記コマンドで SSH 接続します。  
+ここで事前に控えた EC2 インスタンスの IP アドレスまたは FQDN を使用します。
 
 ```
-ssh -i /tmp/handson.pem ubuntu@<EC2インスタンスのIPアドレス または FQDN>
+ssh -i /tmp/handson.pem ubuntu@<EC2 インスタンスの IP アドレスまたは FQDN>
 
 例）
 ssh -i /tmp/handson.pem ubuntu@192.0.2.0  
@@ -175,7 +175,7 @@ ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.co
 
 ![k-hiraki-screenshot_01_2023_05_19_150234](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/4abc0695-5f35-40a4-b3b2-f1262a711fb5)
 
-下記コマンドでubuntuに切り替えます。  
+下記コマンドで ubuntu に切り替えます。  
 ここでプロンプト（コマンドの前にあらかじめ書かれているもの）が、  
 `PS C:\Users\hiraki.keisuke>`から`<ユーザ名>@<PC端末名>:/mnt/c/Users/<windowsユーザ名>$`に切り替わります。
 
@@ -183,11 +183,11 @@ ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.co
 wsl 
 ```
 
-下記コマンドでSSH接続します。  
-ここで事前に控えたEC2インスタンスのIPアドレス または FQDN  
+下記コマンドで SSH 接続します。  
+ここで事前に控えた EC2 インスタンスの IP アドレスまたは FQDN を使用します。
 
 ```
-ssh -i /tmp/handson.pem ubuntu@<EC2インスタンスのIPアドレス または FQDN>
+ssh -i /tmp/handson.pem ubuntu@<EC2 インスタンスの IP アドレスまたは FQDN>
 
 例）
 ssh -i /tmp/handson.pem ubuntu@192.0.2.0  
