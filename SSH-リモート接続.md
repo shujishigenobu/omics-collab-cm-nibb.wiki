@@ -34,7 +34,7 @@ FQDNは、人間が覚えやすい名前で、インターネット上の特定�
 ウェブブラウザでFQDNを入力すると、対応するウェブサイトやサーバーにアクセスできます。
 
 ## SSH リモート接続
-### Mac
+## Mac
 
 「ターミナル」アプリを起動します。  
 
@@ -57,9 +57,9 @@ ssh -i ~/.ssh/handson.pem ubuntu@<EC2インスタンスのパブリックIPア�
 例） ssh -i ~/.ssh/handson.pem ubuntu@52.119.161.5
 ```
 
-### Windows
+## Windows
 
-#### WSLのインストール
+### wslのインストール（初回のみ）
 
 アプリの検索から`PowerShell`と入力し、右クリックし「管理者として実行」を選択します。
 
@@ -68,7 +68,7 @@ ssh -i ~/.ssh/handson.pem ubuntu@<EC2インスタンスのパブリックIPア�
 PowerShell上で下記コマンドを実行します。
 
 ```
-PS C:\windows\system32> wsl --install
+wsl --install
 ```
 
 下記が出力されたらインストールが完了です。  
@@ -78,7 +78,15 @@ Ubuntu はインストールされました。
 PS C:\windows\system32>
 ```
 
-**ご利用のPCを再起動する必要があるため、PC再起動をお願いいたします。**
+アプリの検索から`windowsの機能`と入力し、「windowsの機能の有効化または無効化」を開きます。
+
+![k-hiraki-screenshot_01_2023_05_19_134344](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/5722fdc6-f140-4da3-9bf0-f7d2d7787858)
+
+「windowsの機能」が開いたら、`Linux 用 Windowsサブシステム` と `仮想マシンプラットフォーム`の左側にチェックを入れ、「OK」を選択します。
+
+![k-hiraki-screenshot_01_2023_05_19_134603](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/03dd09bd-7d11-4e70-a4ea-87257bf10a5e)
+
+**PCの再起動を促されるため、PC再起動をお願いいたします。**
 
 再起動完了後、ubuntuアプリが起動します。  
 
@@ -88,11 +96,96 @@ PS C:\windows\system32>
 `Enter new UNIX username:` 任意のユーザ名  
 `New password:` 任意のパスワード  
 `Retype new password:` パスワードをもう一度入力  
-※パスワードを入力するは、パスワード自体は画面に表示されませんので注意してください。
+※パスワードを入力するは、パスワード自体は画面に表示されませんので注意してください。  
+また、のちほど使用するため覚えやすいものを設定してください。
 
 ![k-hiraki-screenshot_01_2023_05_19_121831](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/79a6c2a6-a6f7-4e1e-a124-f89b72c1a143)
 
+アプリの検索から`PowerShell`と入力し、右クリックし「管理者として実行」を選択します。
 
+![k-hiraki-screenshot_01_2023_05_19_115534](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/2b01dc3b-e507-4930-8564-7651140f2948)
+
+
+下記コマンドでWSLのデフォルトバージョンをWSL2にします。
+
+```
+wsl --set-default-version 2
+```
+
+下記コマンドでubuntuに切り替えます。  
+ここでプロンプト（コマンドの前にあらかじめ書かれているもの）が、  
+`PS C:\Users\hiraki.keisuke>`から`<ユーザ名>@HL01293:/mnt/c/Users/<windowsユーザ名>$`に切り替わります。
+
+```
+wsl 
+```
+
+下記を実行します。  
+※パスワードが要求されるため事前に設定したパスワードを入力してください。
+
+```
+sudo apt-get update
+```
+
+下記コマンドを実行します。
+
+```
+sudo apt install gcc -y
+```
+
+下記コマンドを実行して、キーペアをwsl上にコピーします。  
+パスの指定の仕方が若干異なりますので注意してください。
+
+```
+cp <キーペアが配置されているパス> /tmp/
+
+例）Windows上のパスが"C:\Users\xxxxxxx\Downloads\handson.pem"の場合
+cp /mnt/c/Users/xxxxxxx/Downloads/handson.pem /tmp/
+```
+
+続いてコピーしたキーペアの権限を変更します。
+
+```
+sudo chmod 600 /tmp/handson.pem
+```
+
+下記コマンドでSSH接続します。  
+ここで事前に控えたEC2インスタンスのIPアドレス または FQDN  
+
+```
+ssh -i /tmp/handson.pem ubuntu@<EC2インスタンスのIPアドレス または FQDN>
+
+例）
+ssh -i /tmp/handson.pem ubuntu@192.0.2.0  
+または  
+ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.com  
+```
+
+### SSH接続2回目以降
+
+アプリの検索から`PowerShell`と入力し、「PowerShell」を開います。
+
+![k-hiraki-screenshot_01_2023_05_19_150234](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/4abc0695-5f35-40a4-b3b2-f1262a711fb5)
+
+下記コマンドでubuntuに切り替えます。  
+ここでプロンプト（コマンドの前にあらかじめ書かれているもの）が、  
+`PS C:\Users\hiraki.keisuke>`から`<ユーザ名>@HL01293:/mnt/c/Users/<windowsユーザ名>$`に切り替わります。
+
+```
+wsl 
+```
+
+下記コマンドでSSH接続します。  
+ここで事前に控えたEC2インスタンスのIPアドレス または FQDN  
+
+```
+ssh -i /tmp/handson.pem ubuntu@<EC2インスタンスのIPアドレス または FQDN>
+
+例）
+ssh -i /tmp/handson.pem ubuntu@192.0.2.0  
+または  
+ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.com  
+```
 
 TODO: 重信先生のトレーニングコース時の接続方法を利用した方がいい
 
