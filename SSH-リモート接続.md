@@ -57,8 +57,16 @@ ssh -i ~/.ssh/handson.pem ubuntu@<EC2インスタンスのパブリックIPア�
 例） ssh -i ~/.ssh/handson.pem ubuntu@52.119.161.5
 ```
 
-
 ### Windows
+
+### WSLのインストール
+
+アプリの検索から`PowerShell`と入力し、右クリックし「管理者として実行」を選択します。
+
+![k-hiraki-screenshot_01_2023_05_19_115534](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/2b01dc3b-e507-4930-8564-7651140f2948)
+
+
+
 TODO: 重信先生のトレーニングコース時の接続方法を利用した方がいい
 
 [【初心者向け】Amazon EC2にSSH接続する【Windows、Macintosh】 \| DevelopersIO](https://dev.classmethod.jp/articles/aws-beginner-ec2-ssh/)
