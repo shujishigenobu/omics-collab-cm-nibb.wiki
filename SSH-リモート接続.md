@@ -171,7 +171,7 @@ ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.co
 
 ### SSH接続2回目以降
 
-アプリの検索から`PowerShell`と入力し、「PowerShell」を開います。
+アプリの検索から`PowerShell`と入力し、「PowerShell」を開きます。
 
 ![k-hiraki-screenshot_01_2023_05_19_150234](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/4abc0695-5f35-40a4-b3b2-f1262a711fb5)
 
