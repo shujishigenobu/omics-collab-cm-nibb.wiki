@@ -120,7 +120,7 @@ wsl --set-default-version 2
 
 下記コマンドでubuntuに切り替えます。  
 ここでプロンプト（コマンドの前にあらかじめ書かれているもの）が、  
-`PS C:\Users\hiraki.keisuke>`から`<ユーザ名>@HL01293:/mnt/c/Users/<windowsユーザ名>$`に切り替わります。
+`PS C:\Users\hiraki.keisuke>`から`<ユーザ名>@<PC端末名>:/mnt/c/Users/<windowsユーザ名>$`に切り替わります。
 
 ```
 wsl 
@@ -175,7 +175,7 @@ ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.co
 
 下記コマンドでubuntuに切り替えます。  
 ここでプロンプト（コマンドの前にあらかじめ書かれているもの）が、  
-`PS C:\Users\hiraki.keisuke>`から`<ユーザ名>@HL01293:/mnt/c/Users/<windowsユーザ名>$`に切り替わります。
+`PS C:\Users\hiraki.keisuke>`から`<ユーザ名>@<PC端末名>:/mnt/c/Users/<windowsユーザ名>$`に切り替わります。
 
 ```
 wsl 
