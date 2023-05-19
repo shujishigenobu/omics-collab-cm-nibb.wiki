@@ -36,7 +36,7 @@ FQDNは、人間が覚えやすい名前で、インターネット上の特定�
 ## SSH リモート接続
 
 使用しているPC端末がMacの場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#mac)から、
-windowsの場合は、[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#mac)から実施してください。
+windowsの場合は、[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#windows)から実施してください。
 
 ## Mac
 
