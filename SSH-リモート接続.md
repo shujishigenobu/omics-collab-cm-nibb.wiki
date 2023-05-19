@@ -84,11 +84,13 @@ PS C:\windows\system32>
 
 ![k-hiraki-screenshot_01_2023_05_19_121500](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/368035ed-5ae3-481b-9e22-bac409951a05)
 
-下記の質問に対して任意のユーザ名とパスワードを設定します
-`Enter new UNIX username:` 任意のユーザ名
-`New password:` 任意のパスワード 
-`Retype new password:` パスワードをもう一度入力
+下記の質問に対して任意のユーザ名とパスワードを設定します  
+`Enter new UNIX username:` 任意のユーザ名  
+`New password:` 任意のパスワード  
+`Retype new password:` パスワードをもう一度入力  
 ※パスワードを入力するは、パスワード自体は画面に表示されませんので注意してください。
+
+![k-hiraki-screenshot_01_2023_05_19_121831](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/79a6c2a6-a6f7-4e1e-a124-f89b72c1a143)
 
 
 
