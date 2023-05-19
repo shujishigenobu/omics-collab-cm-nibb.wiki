@@ -5,7 +5,7 @@
 下記ページより
 - [AWS アカウント開設](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS#aws-%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E9%96%8B%E8%A8%AD)
 - [SSH キーペアの作成](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS#ssh-%E3%82%AD%E3%83%BC%E3%83%9A%E3%82%A2%E3%81%AE%E4%BD%9C%E6%88%90)
-- CloudFormationテンプレートの[ダウンロード](https://github.com/shujishigenobu/omics-collab-cm-nibb/blob/main/wiki_data/files/aws-setup-template.yml)  
+- CloudFormation テンプレートの[ダウンロード](https://github.com/shujishigenobu/omics-collab-cm-nibb/blob/main/wiki_data/files/aws-setup-template.yml)  
 
 の作業をお願いいたします。
 
@@ -15,7 +15,7 @@ AWS マネジメントコンソールにログインしましょう。右上に�
 
 ## CloudFormationスタックの作成
 
-CloudFormationと呼ばれるAWSリソースの自動化されたデプロイメントを行うサービスを使用し、EC2 インスタンスと呼ばれる仮想マシンを AWS 上で起動します。  
+CloudFormation と呼ばれるAWSリソースの自動化されたデプロイメントを行うサービスを使用し、EC2 インスタンスと呼ばれる仮想マシンを AWS 上で起動します。  
 Linux のディストリビューションは Bioinfomatics 環境セットアップ手順でよく利用されている Ubuntu を採用します。
 
 上部の検索ボックスに `cloudformation` と入力し、表示された **CloudFormation** をクリックして、CloudFormation の管理画面へ移動します。
@@ -62,13 +62,13 @@ Linux のディストリビューションは Bioinfomatics 環境セットア�
 AWS CloudFormationは、IaC（「Infrastructure as Code（コードとしてのインフラストラクチャ）」の略称）の一種で、  
 テンプレートファイルを使用してAWSサービスの構築を自動化し、構成のセットアップを簡素化します。  
 IaCとは、リソースをコードとして管理する手法です。
-手動作業を自動化し、効率性と正確性を向上させます。クラウド環境で特に有用で、TerraformやAWS CloudFormationなどのツールが利用されます。
+手動作業を自動化し、効率性と正確性を向上させます。クラウド環境で特に有用で、Terraform や AWS CloudFormation などのツールが利用されます。
 
-# 作成したEC2インスタンスへSSH接続
+# 作成した EC2 インスタンスへSSH接続
 
 [SSH リモート接続](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A)のページを参照し、接続してください。
 
-# 構築したAWS環境を削除
+# 構築した AWS 環境を削除
 
 上部の検索ボックスに `cloudformation` と入力し、表示された **CloudFormation** をクリックして、CloudFormation の管理画面へ移動します。
 
@@ -85,7 +85,7 @@ IaCとは、リソースをコードとして管理する手法です。
 ## 注意
 
 下記ケースの場合、CloudFormationの削除が失敗または完了しない可能性があります。  
-- CloudFormationで作成されたVPC内に手動でEC2やその他サービスを起動している場合
-- CloudFormationで作成されたEC2に手動で設定を追加または変更を加えた場合
+- CloudFormation で作成された VPC 内に手動で EC2 やその他サービスを起動している場合
+- CloudFormation で作成された EC2 に手動で設定を追加または変更を加えた場合
 
-手動で作成したものを削除してから、CloudFormationの削除を試みてください。
+手動で作成したものを削除してから、 CloudFormation の削除を試みてください。
