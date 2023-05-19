@@ -64,11 +64,3 @@ AWS CloudFormationは、IaC（「Infrastructure as Code（コードとしての�
 IaCとは、リソースをコードとして管理する手法です。
 手動作業を自動化し、効率性と正確性を向上させます。クラウド環境で特に有用で、TerraformやAWS CloudFormationなどのツールが利用されます。
 
-
-
-## IPアドレスの確認
-
-作成完了後、「出力」タブを選択すると作成されたEC2インスタンスのIPアドレスが確認できます。  
-SSH接続する際に使用するため、IPアドレスを控えておいてください。
-
-![screenshot_07](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/54fcb7a6-aaa2-46c7-a552-8beed633b422)
