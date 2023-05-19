@@ -64,3 +64,9 @@ AWS CloudFormationは、IaC（「Infrastructure as Code（コードとしての�
 IaCとは、リソースをコードとして管理する手法です。
 手動作業を自動化し、効率性と正確性を向上させます。クラウド環境で特に有用で、TerraformやAWS CloudFormationなどのツールが利用されます。
 
+# 作成したEC2インスタンスへSSH接続
+
+[SSH リモート接続](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A)のページを参照し、接続してください。
+
+# 構築したAWS環境を削除
+
