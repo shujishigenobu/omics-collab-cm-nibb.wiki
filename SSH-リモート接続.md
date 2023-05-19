@@ -1,3 +1,27 @@
+## SSH接続先情報の確認
+
+実際にSSH接続の手順を実施する前に、  
+SSH接続に必要なIPアドレスまたはFQDNの確認を行います。
+
+上部の検索窓に`EC2`と入力し、「EC2」を選択します。
+
+![k-hiraki-screenshot_01_2023_05_19_101818](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/4a45a9db-3baa-4055-a591-c7375c452518)
+
+「インスタンス（実行中）」を選択します。
+
+![k-hiraki-screenshot_01_2023_05_19_102058](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/4d0cec06-8394-443d-bb61-bd1865e42df0)
+
+続いて①の箇所にチェックを入れると、下部が表示されます。  
+②または③が今回使用するIPアドレスまたはFQDNとなりますので、メモ帳等に控えてください。  
+
+![k-hiraki-screenshot_01_2023_05_19_102231](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/a860487b-d18b-4d39-9509-a98c82f31ad5)
+
+> **Warning**  
+> EC2は、停止することが可能です。  
+> EC2を停止した場合、上記のIPアドレスまたはFQDNは別のものに置き換わってしまうため、  
+> 再度起動する場合には、もう一度IPアドレスまたはFQDNの確認をお願いいたします。
+>
+
 ## SSH リモート接続
 ### Mac
 
