@@ -63,6 +63,8 @@ ssh -i ~/.ssh/handson.pem ubuntu@<EC2インスタンスのパブリックIPア�
 
 ## Windows
 
+初回SSH接続時は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#wsl%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E5%88%9D%E5%9B%9E%E3%81%AE%E3%81%BF)から、2回目以降の場合は[こちら]()から実施してください。
+
 ### wslのインストール（初回のみ）
 
 アプリの検索から`PowerShell`と入力し、右クリックし「管理者として実行」を選択します。
