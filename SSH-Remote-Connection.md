@@ -208,7 +208,7 @@ ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.co
 ## SSH リモート接続完了
 仮想マシンへリモート接続に成功するとコンソールに以下の様なメッセージが表示され、`ubuntu@[ip-address]`のプロンプトが表示されます。`ubuntu@[ip-address]`のプロンプトが表示されない場合は SSH 接続手順を見直してみてください。
 
-図
+![ssh](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/12785436/9afe6d7c-5acb-4f99-9af7-def69e142b74)
 
 仮想マシン上で必要なソフトウェアのインストールを行うため以下の手順に進んでください。
 
