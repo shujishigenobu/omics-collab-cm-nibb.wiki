@@ -114,7 +114,7 @@ EC2 は Elastic Compute Cloud（EC2）の略称で、仮想マシン（仮想サ
 # SSH リモート接続確認
 ここまでの作業で AWS 上に仮想マシンが起動しました。お手元のパソコンから仮想マシンへリモート接続できるか確認しましょう。
 
-TODO: リンク
+[SSH Remote Connection](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-Remote-Connection)
 
 # 参考
 - [スケーラブル Web サイト構築ハンズオン](https://catalog.us-east-1.prod.workshops.aws/workshops/47782ec0-8e8c-41e8-b873-9da91e822b36/ja-JP)
