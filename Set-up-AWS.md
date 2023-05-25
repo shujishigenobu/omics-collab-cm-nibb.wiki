@@ -2,10 +2,10 @@
 RAN-seq 解析演習を実行する仮想マシンを AWS 上に準備します。仮想マシンへは SSH 接続でリモートアクセスし各種コマンドを入力し演習を行っていただきます。
 
 # AWS アカウント開設
-※ ご自身の AWS アカウントがある場合は本手順はスキップして[次の手順](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS#%E8%A7%A3%E6%9E%90%E7%92%B0%E5%A2%83%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86)へ進んでください。
-
 AWS アカウント開設にはクレジットカード登録が必要です。
 また、**本演習により$1〜5程度の請求が発生します。**
+
+※ ご自身の AWS アカウントがある場合は本手順はスキップして[次の手順](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS#%E8%A7%A3%E6%9E%90%E7%92%B0%E5%A2%83%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86)へ進んでください。
 
 ## 開設手順
 AWS アカウントを開設していただき、初期ユーザーの作成を行います。
