@@ -38,4 +38,23 @@ EC2の管理画面へ移動して、左側の項目から`セキュリティグ�
 以上で演習で使用した AWS リソースの削除作業は完了です。
 
 # 2. AWS の環境作成はスキップしてアプリケーションのセットアップからはじめるを選択した方向けの削除方法
-TODO: 
+## 構築した AWS 環境を削除
+上部の検索ボックスに `cloudformation` と入力し、表示された **CloudFormation** をクリックして、CloudFormation の管理画面へ移動します。
+
+![AWS Management Console - Google Chrome 2023-05-08 ](https://user-images.githubusercontent.com/129939301/236714306-5e78743c-d455-4eac-9638-2b6aa0525fd6.png)
+
+「handson-aws」の左を選択し、「削除」を押下します。
+
+![k-hiraki-screenshot_01_2023_05_19_152556](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/22afbf18-4ecf-4746-b4da-97f697ed6969)
+
+確認画面が表示されるため、「削除」を押下して削除完了です。
+
+![k-hiraki-screenshot_01_2023_05_19_152801](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/644ac583-f846-42c9-bb8d-7010d0cb8089)
+
+## 注意
+
+下記ケースの場合、CloudFormationの削除が失敗または完了しない可能性があります。
+- CloudFormation で作成された VPC 内に手動で EC2 やその他サービスを起動している場合
+- CloudFormation で作成された EC2 に手動で設定を追加または変更を加えた場合
+
+手動で作成したものを削除してから、 CloudFormation の削除を試みてください。
