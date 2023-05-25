@@ -11,97 +11,18 @@
 * [シロイヌナズナ _Arabidopsis thaliana_ とは？@基礎生物学研究所](https://www.nibb.ac.jp/webmag/field/okazaki/2005/05/arabidopsis.html)
 * [モデル生物の世界「シロイヌナズナ」（動画 基礎生物学研究所)](https://www.youtube.com/watch?v=wOJdo9vR8Qg)
 
+## 前提条件
+以降の手順は[Set up AWS](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS)の作業を実施済みであることが前提です。まだ実行環境を準備していない場合は[Set up AWS](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS)を参考に環境構築を行ってください。
+### インスタンスを停止している場合
+事前に環境構築を準備しインスタンスを停止している場合は[インスタンスの起動](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Unnecessary-billing-measures#%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9%E3%81%AE%E8%B5%B7%E5%8B%95)をしてください。
 
-## クラウド環境構築 AWS webコンソール編
-※ EC2のセットアップはSet up AWSページへ移植予定
+[SSH Remote Connection](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-Remote-Connection)を参考に SSH コマンドで仮想マシンへリモート接続を行ってください。
 
-Notes: 重信がウェブコンソールでEC2を作成した時の画面のキャプチャがこちら。
-
-* [PDF](https://github.com/shujishigenobu/omics-collab-cm-nibb/blob/main/wiki_data/files/230319a-LaunchEC2_shige_Console_capture.pdf)
-
-Setting
-
-* OS: Ubuntu 22.04LTS
-* instance type: t3a.xlarge
-* EBS: 30GB type=gp3
-
-※ --- ここまで ---
-
-## 環境構築 ソフトウェアインストール
-
-ssh でEC2へログインします。
-
-※ Set up AWS へのSSH接続テストページを参照させる
-
-apt で必要最低限のソフトウェアをインストールします。
+SSH コマンドでリモート接続後、以下のコマンドで演習で必要なソフトウェアをインストール済みの仮想環境へ切り替えしてください。
 
 ```
-sudo apt-get update 
-sudo apt-get upgrade -y
-
-sudo apt install emacs-nox -y # もしくは何らかのテキストエディタ
-sudo apt install unzip -y
-```
-
-今回のバイオインフォマティクス環境は基本的にbiocondaを利用します。まずは miniconda のインストールをします。
-
-```
-wget https://repo.anaconda.com/miniconda/Miniconda3-py310_23.1.0-1-Linux-x86_64.sh
-bash Miniconda3-py310_23.1.0-1-Linux-x86_64.sh -b -p $HOME/miniconda
-source ~/miniconda/bin/activate
-conda init
-```
-
-シェルの初期化を反映させるために一度ログアウトします。
-
-```
-exit
-```
-
-ssh でEC2へログインをし直します。
-
-### Biocondaの設定
-
-Bioconda チャンネルを追加します。
-
-```
-conda config --add channels defaults　-y
-conda config --add channels bioconda -y
-conda config --add channels conda-forge -y
-conda config --set channel_priority strict -y
-```
-
-### Conda仮想環境作成
-
-このチュートリアル用に、conda environmentを作成します。
-
-```
-conda create -n tutorial-rnaseq
 conda activate tutorial-rnaseq
 ```
-
-プロンプトの前方に`(tutorial-rnaseq)`と表示されるようになります。
-
-```
-# 表示例
-(tutorial-rnaseq) ubuntu@ip-10-0-1-230:~$
-```
-
-condaによるソフトウェアのインストール
-
-```
-conda install hisat2=2.2.1
-conda install stringtie=2.2.1
-conda install samtools=1.16.1
-conda install bioconductor-edger=3.40.0
-conda install seqkit=2.4.0
-```
-
-Biocondaの環境設定は完了です。
-
-### Links
-- [Miniconda — conda documentation](https://docs.conda.io/en/latest/miniconda.html#linux-installers)
-- [Installing on Linux — conda 23\.3\.1 documentation](https://conda.io/projects/conda/en/stable/user-guide/install/linux.html)
 
 （編集注：以下ほぼ完成。重信 2023-4-18。何かコメントあれば、本文中にコメント残してもらうか、issuesにてお願いします。）
 
@@ -137,7 +58,7 @@ Reference
 
 Software
 
-* hisat2 
+* hisat2
 * stringtie
 * samtools
 * edgeR
@@ -270,7 +191,7 @@ samtools index 2D_rep1.sorted.bam
 他の５つも同様。ちなみに、シェルスクリプトで６つ自動で処理するには以下のようにする。
 ```bash
 for f in *sam
-do 
+do
   samtools sort -@ 3 -o `basename $f .sam`.sorted.bam $f
 done
 
@@ -290,7 +211,7 @@ done
 1. 手元のマシンに全ての ```sorted.bam``` 及び、```sorted.bam.bai```ファイルを ```scp``` コマンドで転送してくること。
     1. 実行コマンド例: ```scp -i ./handson.pem ubuntu@[instance-public-dns-name]:/home/ubuntu/project-1/*.bam* .```
 1. IGVを立上げる。
-1. メニュー ```Genomes > Load Genome From File...``` で ```ｇenome.fa``` を選択、```File > Load from File ...``` 
+1. メニュー ```Genomes > Load Genome From File...``` で ```ｇenome.fa``` を選択、```File > Load from File ...```
 で ```genes.gtf``` を選択
 1. ```File > Load from File ...``` で作製した ```.sorted.bam``` を読み込む
 1. 適当にズームアップする。
