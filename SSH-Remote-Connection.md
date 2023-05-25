@@ -21,6 +21,7 @@ SSH 接続に必要なパブリック IPv4 アドレスまたは、パブリッ�
 > EC2 を停止した場合、上記のパブリック IPv4 アドレスまたは、パブリック IPv4 DNS は別の値に置き換わります。
 > 再度起動（停止・開始）する場合には、もう一度パブリック IPv4 アドレスまたは、パブリック IPv4 DNS の確認をお願いいたします。
 
+
 ## 補足
 ### パブリック IPv4 アドレス
 
@@ -64,6 +65,7 @@ ssh -i ~/.ssh/handson.pem ubuntu@< EC2 インスタンスのパブリックIPア
 例） ssh -i ~/.ssh/handson.pem ubuntu@52.119.161.5
 ```
 
+[SSH リモート接続完了](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-Remote-Connection#ssh-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A%E5%AE%8C%E4%BA%86)へ進んでください。
 
 ## Windows
 
@@ -201,5 +203,13 @@ ssh -i /tmp/handson.pem ubuntu@192.0.2.0
 ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.com
 ```
 
+[SSH リモート接続完了](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-Remote-Connection#ssh-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A%E5%AE%8C%E4%BA%86)へ進んでください。
+
 ## SSH リモート接続完了
-TODO: 解析環境セットアップ手順へリンク
+仮想マシンへリモート接続に成功するとコンソールに以下の様なメッセージが表示され、`ubuntu@[ip-address]`のプロンプトが表示されます。`ubuntu@[ip-address]`のプロンプトが表示されない場合は SSH 接続手順を見直してみてください。
+
+図
+
+仮想マシン上で必要なソフトウェアのインストールを行うため以下の手順に進んでください。
+
+[Install software](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Install-software)
