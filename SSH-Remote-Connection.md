@@ -41,7 +41,6 @@ EC2インスタンスに割り当てられたグローバルなネットワー�
 
 使用している PC の OSによって接続手順が異なります。Mac の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-Remote-Connection#mac)から、
  Windows の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-Remote-Connection#windows)から実施してください。
-
 ## Mac
 
 「ターミナル」アプリを起動します。
@@ -65,9 +64,10 @@ ssh -i ~/.ssh/handson.pem ubuntu@< EC2 インスタンスのパブリックIPア
 例） ssh -i ~/.ssh/handson.pem ubuntu@52.119.161.5
 ```
 
+
 ## Windows
 
-初回SSH接続時は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#wsl%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E5%88%9D%E5%9B%9E%E3%81%AE%E3%81%BF)から、2回目以降の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#ssh%E6%8E%A5%E7%B6%9A2%E5%9B%9E%E7%9B%AE%E4%BB%A5%E9%99%8D)から実施してください。
+初回SSH接続時は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-Remote-Connection#wsl-%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E5%88%9D%E5%9B%9E%E3%81%AE%E3%81%BF)から、2回目以降の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-Remote-Connection#ssh%E6%8E%A5%E7%B6%9A2%E5%9B%9E%E7%9B%AE%E4%BB%A5%E9%99%8D)から実施してください。
 
 ### wsl のインストール（初回のみ）
 
@@ -200,3 +200,6 @@ ssh -i /tmp/handson.pem ubuntu@192.0.2.0
 または
 ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.com
 ```
+
+## SSH リモート接続完了
+TODO: 解析環境セットアップ手順へリンク
