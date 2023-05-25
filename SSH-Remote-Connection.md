@@ -1,7 +1,7 @@
 # SSH 接続先情報の確認
 
-実際にSSH 接続の手順を実施する前に、  
-SSH接続に必要な パブリックIPv4アドレスまたは パブリック IPv4 DNS の確認を行います。
+仮想マシンへ SSH 接続の手順を実施する前に、
+SSH 接続に必要なパブリック IPv4 アドレスまたは、パブリック IPv4 DNS の確認を行います。
 
 上部の検索窓に`EC2`と入力し、「EC2」を選択します。
 
@@ -11,55 +11,54 @@ SSH接続に必要な パブリックIPv4アドレスまたは パブリック I
 
 ![k-hiraki-screenshot_01_2023_05_19_102058](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/4d0cec06-8394-443d-bb61-bd1865e42df0)
 
-続いて①の箇所にチェックを入れると、下部が表示されます。  
-②または③が今回使用する パブリックIPv4アドレスまたは パブリック IPv4 DNS となりますので、メモ帳等に控えてください。  
+続いて①の箇所にチェックを入れると、下部が表示されます。
+②または③が今回使用するパブリック IPv4 アドレスまたは、パブリック IPv4 DNS となりますので、メモ帳等に控えてください。
 
 ![k-hiraki-screenshot_01_2023_05_19_102231](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/a860487b-d18b-4d39-9509-a98c82f31ad5)
 
-> **warning**  
-> EC2 は、停止することが可能です。  
-> EC2 を停止した場合、上記の パブリックIPv4アドレスまたは パブリック IPv4 DNS は別のものに置き換わってしまうため、  
-> 再度起動する場合には、もう一度 パブリックIPv4アドレスまたは パブリック IPv4 DNS の確認をお願いいたします。
+> **warning**
+> EC2 は停止・開始することができます。
+> EC2 を停止した場合、上記のパブリック IPv4 アドレスまたは、パブリック IPv4 DNS は別の値に置き換わります。
+> 再度起動（停止・開始）する場合には、もう一度パブリック IPv4 アドレスまたは、パブリック IPv4 DNS の確認をお願いいたします。
 
 ## 補足
+### パブリック IPv4 アドレス
 
-### パブリックIPv4アドレス
+EC2インスタンスに割り当てられたグローバルなネットワークアドレスです。
+これにより、インターネット上からEC2インスタンスにアクセスできます。
+パブリック IPv4 アドレスは一意であり、EC2インスタンスが起動中である限り一貫して同じアドレスを保持します。
+パブリック IPv4 アドレスは、EC2 インスタンスが再起動（停止・開始）するたびに変更されるため注意が必要です。
+※ 同じパブリック IPv4 アドレスを継続して使用したい場合は、Elastic IP アドレスを使用する必要があります。
 
-EC2インスタンスに割り当てられたグローバルなネットワークアドレスです。  
-これにより、インターネット上からEC2インスタンスにアクセスすることができます。  
-パブリックIPv4アドレスは一意であり、EC2インスタンスが起動中である限り一貫して同じアドレスを保持します。  
-パブリックIPv4アドレスは、EC2インスタンスが再起動されるたびに変更されるため注意が必要です。  
-同じパブリックIPv4アドレスを使用したい場合は、Elastic IP アドレスを使用する必要があります。
+### パブリック IPv4 DNS
 
-### パブリック IPv4 DNS  
-
-パブリック IPv4 DNS は、Amazon DNS サーバーがパブリック IPv4 DNSに表記されている値の名前解決を試みると、  
-インスタンスのパブリック IPv4 アドレス およびインスタンスのプライベート IPv4 アドレスを返します。  
-パブリック IPv4 DNSは、EC2インスタンスが再起動されるたびに変更される可能性があるので注意が必要です。  
-同じパブリック IPv4 DNSを使用したい場合は、Elastic IP アドレスを使用する必要があります。
+パブリック IPv4 DNS は、Amazon DNS サーバーがパブリック IPv4 DNS に表記されている名前の名前解決を試みると、
+インスタンスのパブリック IPv4 アドレスおよび、インスタンスのプライベート IPv4 アドレスを返します。
+パブリック IPv4 DNS は EC2 インスタンスが再起動（停止・開始）するたびに変更される可能性があるので注意が必要です。
+※ 同じパブリック IPv4 DNS を継続して使用したい場合は、Elastic IP アドレスを使用する必要があります。
 
 # SSH リモート接続
 
-使用している PC 端末が Mac の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#mac)から、
- windows の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E6%8E%A5%E7%B6%9A#windows)から実施してください。
+使用している PC の OSによって接続手順が異なります。Mac の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-Remote-Connection#mac)から、
+ Windows の場合は[こちら](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/SSH-Remote-Connection#windows)から実施してください。
 
 ## Mac
 
-「ターミナル」アプリを起動します。  
+「ターミナル」アプリを起動します。
 
-ターミナル起動後、事前にAWSで作成しダウンロードされたキーペアを作成したフォルダへ移動します。  
+ターミナル起動後、事前に Set Up AWS via Console / for CloudFormation の項目で作成しダウンロードされたキーペアを作成したフォルダへ移動します。
 <>の中に実際のパスを入力してください。
 ```
 mv <キーペアが保存されたファイルのパス> ~/.ssh
 
-例） mv /Users/Handson-user/Downloads/handson.pem ~/.ssh 
+例） mv /Users/Handson-user/Downloads/handson.pem ~/.ssh
 ```
-続いてキーペアの権限を変更します。
+続いてキーペアのアクセス権限を変更します。
 ```
 chmod 600 ~/.ssh/handson.pem
 ```
 接続の準備ができたため下記コマンドで SSH リモート接続をします。
-<>の中に事前に確認した パブリックIPv4アドレスまたは パブリック IPv4 DNS を入力してください。
+<>の中に事前に確認したパブリック IPv4 アドレスまたは、パブリック IPv4 DNS を入力してください。
 ```
 ssh -i ~/.ssh/handson.pem ubuntu@< EC2 インスタンスのパブリックIPアドレス>
 
@@ -82,7 +81,7 @@ PowerShell 上で下記コマンドを実行します。
 wsl --install
 ```
 
-下記が出力されたらインストールが完了です。  
+下記が出力されたらインストールが完了です。
 ```
 Ubuntu はインストールされました。
 要求された操作は正常に終了しました。変更を有効にするには、システムを再起動する必要があります。
@@ -99,15 +98,15 @@ PS C:\windows\system32>
 
 **PC の再起動を促されるため、PC 再起動をお願いいたします。**
 
-再起動完了後、ubuntu アプリが起動します。  
+再起動完了後、ubuntu アプリが起動します。
 
 ![k-hiraki-screenshot_01_2023_05_19_121500](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/368035ed-5ae3-481b-9e22-bac409951a05)
 
-下記の質問に対して任意のユーザ名とパスワードを設定します  
-`Enter new UNIX username:` 任意のユーザ名  
-`New password:` 任意のパスワード  
-`Retype new password:` パスワードをもう一度入力  
-※パスワードを入力する際は、パスワード自体は画面に表示されませんので注意してください。  
+下記の質問に対して任意のユーザ名とパスワードを設定します
+`Enter new UNIX username:` 任意のユーザ名
+`New password:` 任意のパスワード
+`Retype new password:` パスワードをもう一度入力
+※パスワードを入力する際は、パスワード自体は画面に表示されませんので注意してください。
 また、のちほど使用するため覚えやすいものを設定してください。
 
 ![k-hiraki-screenshot_01_2023_05_19_121831](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/79a6c2a6-a6f7-4e1e-a124-f89b72c1a143)
@@ -123,15 +122,15 @@ PS C:\windows\system32>
 wsl --set-default-version 2
 ```
 
-下記コマンドで ubuntu に切り替えます。  
-ここでプロンプト（コマンドの前にあらかじめ書かれているもの）が、  
+下記コマンドで ubuntu に切り替えます。
+ここでプロンプト（コマンドの前にあらかじめ書かれているもの）が、
 `PS C:\Users\(windowsユーザ名)>`から`<ユーザ名>@<PC端末名>:/mnt/c/Users/(windowsユーザ名)$`に切り替わります。
 
 ```
-wsl 
+wsl
 ```
 
-下記を実行します。  
+下記を実行します。
 ※パスワードが要求されるため事前に設定したパスワードを入力してください。
 
 ```
@@ -144,10 +143,10 @@ sudo apt-get update
 sudo apt install gcc -y
 ```
 
-下記コマンドを実行して、キーペアを wsl 上にコピーします。  
+下記コマンドを実行して、キーペアを wsl 上にコピーします。
 パスの指定の仕方が、
 - 「\（バックスラッシュ）」から「/（スラッシュ）」
-- 「C:」から「/mnt/c/」  
+- 「C:」から「/mnt/c/」
 
 に変わるため注意してください。
 
@@ -164,16 +163,16 @@ cp /mnt/c/Users/xxxxxxx/Downloads/handson.pem /tmp/
 sudo chmod 600 /tmp/handson.pem
 ```
 
-下記コマンドで SSH 接続します。  
+下記コマンドで SSH 接続します。
 ここで事前に控えた EC2 インスタンスの パブリックIPv4アドレスまたは パブリック IPv4 DNS を使用します。
 
 ```
 ssh -i /tmp/handson.pem ubuntu@<EC2 インスタンスの パブリックIPv4アドレスまたは パブリック IPv4 DNS>
 
 例）
-ssh -i /tmp/handson.pem ubuntu@192.0.2.0  
-または  
-ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.com  
+ssh -i /tmp/handson.pem ubuntu@192.0.2.0
+または
+ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.com
 ```
 
 ### SSH接続2回目以降
@@ -182,26 +181,22 @@ ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.co
 
 ![k-hiraki-screenshot_01_2023_05_19_150234](https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/129939301/4abc0695-5f35-40a4-b3b2-f1262a711fb5)
 
-下記コマンドで ubuntu に切り替えます。  
-ここでプロンプト（コマンドの前にあらかじめ書かれているもの）が、  
+下記コマンドで ubuntu に切り替えます。
+ここでプロンプト（コマンドの前にあらかじめ書かれているもの）が、
 `PS C:\Users\(windowsユーザ名)>`から`<ユーザ名>@<PC端末名>:/mnt/c/Users/(windowsユーザ名)$`に切り替わります。
 
 ```
-wsl 
+wsl
 ```
 
-下記コマンドで SSH 接続します。  
+下記コマンドで SSH 接続します。
 ここで事前に控えた EC2 インスタンスの パブリックIPv4アドレスまたは パブリック IPv4 DNS を使用します。
 
 ```
 ssh -i /tmp/handson.pem ubuntu@<EC2 インスタンスの パブリックIPv4アドレスまたは パブリック IPv4 DNS>
 
 例）
-ssh -i /tmp/handson.pem ubuntu@192.0.2.0  
-または  
-ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.com  
+ssh -i /tmp/handson.pem ubuntu@192.0.2.0
+または
+ssh -i /tmp/handson.pem ubuntu@ec2-192-0-2-0.ap-northeast-1.compute.amazonaws.com
 ```
-
-TODO: 重信先生のトレーニングコース時の接続方法を利用した方がいい
-
-[【初心者向け】Amazon EC2にSSH接続する【Windows、Macintosh】 \| DevelopersIO](https://dev.classmethod.jp/articles/aws-beginner-ec2-ssh/)
