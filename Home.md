@@ -8,4 +8,4 @@ Standard pipelines: non-Omics version
 
 環境構築
 
-* [[Set-up-AWS]]
+* [[Set-up-AWS|AWS環境セットアップフローの概要]]
