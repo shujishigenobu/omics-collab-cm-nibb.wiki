@@ -209,7 +209,7 @@ done
 ゲノムブラウザIGV上で、マッピング結果を可視化する。
 
 1. 手元のマシンに全ての ```sorted.bam``` 及び、```sorted.bam.bai```ファイルを ```scp``` コマンドで転送してくること。
-    1. 実行コマンド例: ```scp -i ./handson.pem ubuntu@[instance-public-dns-name]:/home/ubuntu/project-1/*.bam* .```
+    1. 実行コマンド例: ```scp -i ~/.ssh/handson.pem ubuntu@[instance-public-dns-name]:/home/ubuntu/project-1/*.bam* .```
 1. IGVを立上げる。
 1. メニュー ```Genomes > Load Genome From File...``` で ```ｇenome.fa``` を選択、```File > Load from File ...```
 で ```genes.gtf``` を選択
