@@ -95,7 +95,7 @@ conda activate tutorial-rnaseq
 解析対象のシーケンスリードの基本情報（リードの本数や長さなど）を取得する。seqkitの stats サブコマンドが便利。
 
 ```
-seqkit stats ../data/reads/*.fastq.gz
+seqkit stats reads/*.fastq.gz
 ```
 出力結果の例
 ```
