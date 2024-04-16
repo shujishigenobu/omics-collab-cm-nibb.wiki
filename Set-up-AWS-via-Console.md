@@ -69,7 +69,7 @@ OS は Ubuntu を選択します。Amazon マシンイメージは`Ubuntu Server
 - サブネットは`ap-northeast-1a`であること
   - `1a`の他には末尾違いの`ap-northeast-1c`と`ap-northeast-1d`があり見間違いやすいのでご注意ください
 - パブリック IP の自動割り当ては有効化であること
-- セキュリティグループを作成するが選択し、セキュリティグループ名は`handson-ec2-sg`と入力し、説明は`Security group for Handson EC2`と入力します。
+- セキュリティグループを作成するを選択し、セキュリティグループ名は`handson-ec2-sg`と入力し、説明は`Security group for Handson EC2`と入力します。
 
 <img width="703" alt="ec2-sg2" src="https://github.com/shujishigenobu/omics-collab-cm-nibb/assets/48885782/8af1edcc-81d3-4418-af80-8d30ca9536b2">
 
