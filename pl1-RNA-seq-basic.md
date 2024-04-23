@@ -12,6 +12,7 @@
 * [モデル生物の世界「シロイヌナズナ」（動画 基礎生物学研究所)](https://www.youtube.com/watch?v=wOJdo9vR8Qg)
 
 ## 前提条件
+
 以降の手順は[Set up AWS](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS)の作業を実施済みであることが前提です。まだ実行環境を準備していない場合は[Set up AWS](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS)を参考に環境構築を行ってください。
 ### インスタンスを停止している場合
 事前に環境構築を準備しインスタンスを停止している場合は[インスタンスの起動](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Unnecessary-billing-measures#%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9%E3%81%AE%E8%B5%B7%E5%8B%95)をしてください。
@@ -23,8 +24,6 @@ SSH コマンドでリモート接続後、以下のコマンドで演習で必�
 ```
 conda activate tutorial-rnaseq
 ```
-
-（編集注：以下ほぼ完成。重信 2023-4-18。何かコメントあれば、本文中にコメント残してもらうか、issuesにてお願いします。）
 
 ## Overview
 
