@@ -33,16 +33,14 @@ AWS アカウントを開設していただき、初期ユーザーの作成を�
 # 解析環境作成手順
 解析環境の構築手順は2パターン用意してあります。お好みの方法で環境をご準備をお願いします。
 
-TODO: 初学者が実施した場合の所要時間を入力したい（重信先生へお願い）
-
 1. **AWS の環境構築からはじめる**
   - AWS 初学者向けに AWS のマネージメントコンソール（Web UI）から手動操作で解析環境を一から作成する手順です
   - 演習用の仮想の Linux マシンに SSH リモート接続して解析に必要なアプリケーションのセットアップを実施します
-  - 所要時間: n分
+  - 所要時間: 約30分
   - 手順リンク: [Set up AWS via Console](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS-via-Console)
 2. **AWS の環境作成はスキップしてアプリケーションのセットアップからはじめる**
   - 解析アプリケーションのセットアップを中心に実施する手順です
   - AWS のインフラに必要な設定は提供するファイルを元に半自動で作成します
   - 演習用の仮想の Linux マシンに SSH リモート接続して解析に必要なアプリケーションのセットアップを実施します
-  - 所要時間: n分
+  - 所要時間: n分 ※ TODO: 初学者が実施した場合の所要時間を入力したい（重信先生へお願い）
   - 手順リンク: [Set up AWS for CloudFormation](https://github.com/shujishigenobu/omics-collab-cm-nibb/wiki/Set-up-AWS-for-CloudFormation)
