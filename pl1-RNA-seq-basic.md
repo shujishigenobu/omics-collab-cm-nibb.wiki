@@ -35,7 +35,11 @@ conda activate tutorial-rnaseq
 
 ## Data
 
-データファイルを以下のGoogle Driveから取得してください。
+データファイルを以下から取得してください。
+
+  * https://download-test.shigenobu-lab.org/pl1-data.tar.gz
+
+もし上のURLにうまく接続できない場合は、Google Driveから取得してください。
 
 * [pl1-data.tar.gz](https://drive.google.com/open?id=1-De6W_wPO5AYQE5gALMH2vpIcSya-fb0&authuser=0) (261M)
 
